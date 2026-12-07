@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8E1D0">
+<title>Sprachkiste</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vazirmatn@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vazirmatn@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/600.css">
+<style>
+  :root{
+    --page-bg:#E8E1D0; --paper:#FBF7EE; --ink:#232B3B; --ink-soft:#5B6472;
+    --gold:#8A6516; --gold-tint:rgba(138,101,22,.12); --teal:#3E6E63; --brick:#A44B3F; --line:#D8CFB8;
+    --der:#2F5D8C; --die:#A44B3F; --das:#3E6E63;
+  }
+  *{ box-sizing:border-box; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  html, body{ width:100%; overflow-x:hidden; }
+  body{ margin:0; background:var(--page-bg); font-family:'Vazirmatn', Tahoma, sans-serif; color:var(--ink); line-height:1.6; }
+  button{ touch-action:manipulation; }
+  .wrap{ max-width:600px; margin:0 auto; padding:max(22px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  .de{ direction:ltr; unicode-bidi:isolate; }
+  .sr{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
+  h1{ font-family:'Fraunces', Georgia, serif; font-size:24px; font-weight:600; margin:0; }
+  .headerRow{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .statLine{ font-size:12.5px; color:var(--ink-soft); }
+  .subtitle{ font-size:13.5px; color:var(--ink-soft); margin:6px 0 0; line-height:1.7; }
+
+  .modeTabs{ display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin:16px 0 0; }
+  .tabs{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:12px 0 0; }
+  .tab{ font-family:inherit; font-size:13px; font-weight:500; line-height:1.5; min-height:40px; padding:7px 12px; border-radius:3px; border:1px solid var(--line); background:transparent; color:var(--ink-soft); cursor:pointer; }
+  .tab.active{ background:var(--gold); border-color:var(--gold); color:var(--paper); }
+  .modeTabs .tab{ text-align:center; font-size:14px; padding:8px 4px; min-height:44px; }
+  .tab .de{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; }
+  .tab small{ font-size:11.5px; opacity:.9; margin-inline-start:5px; }
+  .tab.active small{ opacity:1; }
+  .tab small.num{ margin-inline-start:0; margin-inline-end:5px; }
+  .tab.all{ border-style:dashed; }
+  .tabs.tenseGrid{ display:grid; grid-template-columns:repeat(3, 1fr); }
+  .tab.tense{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:5px 4px; }
+  .tab.tense small{ margin:0; }
+  .subjToggle{ border-style:dashed; }
+  .subjToggle .caret{ font-size:11px; }
+  .soon{ font-size:12px; color:var(--ink-soft); }
+
+  .progress{ margin-top:12px; }
+  .bar{ display:flex; height:6px; border-radius:3px; background:var(--line); overflow:hidden; }
+  .bar span{ display:block; height:100%; }
+  .bar .bm{ background:var(--teal); }
+  .bar .bl{ background:var(--gold); }
+  .barText{ display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px; font-size:12px; color:var(--ink-soft); margin-top:5px; }
+  .dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-inline-end:5px; vertical-align:middle; }
+  .dot.dm{ background:var(--teal); }
+  .dot.dl{ background:var(--gold); }
+  .dot.dn{ background:var(--line); box-shadow:inset 0 0 0 1px #B9AD93; }
+
+  #cardHost{ margin-top:14px; }
+  .card{ background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:18px 16px; box-shadow:0 1px 3px rgba(35,43,59,.08); animation:cardIn .35s ease; }
+  .card.still{ animation:none; }
+  @keyframes cardIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
+  .aheadNote{ font-size:12.5px; color:#2E5A50; background:rgba(62,110,99,.09); border-radius:4px; padding:6px 10px; margin-bottom:12px; }
+  .eyebrow{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.5px; color:var(--ink-soft); margin-bottom:14px; flex-wrap:wrap; }
+  .eyebrowTag{ border:1px solid var(--line); border-radius:3px; padding:2px 7px; font-size:12px; }
+  .eyebrowTag[dir="ltr"], .eyebrowTag .de{ font-family:'IBM Plex Mono', monospace; }
+  .sentence{ font-size:20px; line-height:1.75; margin:0; word-break:break-word; }
+  .sentence.de{ font-family:'Fraunces', Georgia, serif; line-height:1.6; text-align:left; }
+  .divider{ border-top:1px dashed var(--line); margin:16px 0; }
+
+  .btn{ font-family:inherit; font-size:14px; font-weight:500; min-height:44px; padding:10px 16px; border-radius:3px; cursor:pointer; border:1px solid var(--gold); background:transparent; color:var(--gold); width:100%; }
+  .btn.filled{ background:var(--gold); color:var(--paper); }
+  .btn.hint{ width:auto; min-height:38px; padding:6px 14px; font-size:13px; margin-bottom:12px; }
+  .btnRow{ display:flex; gap:8px; margin-top:4px; }
+  .btnRow button{ flex:1; }
+  .btnTeal, .btnBrick, .btnPlain{ font-family:inherit; font-size:14px; font-weight:500; min-height:44px; padding:10px 12px; border-radius:3px; cursor:pointer; }
+  .btnTeal{ border:1px solid var(--teal); background:var(--teal); color:var(--paper); }
+  .btnBrick{ border:1px solid var(--brick); background:transparent; color:var(--brick); }
+  .btnBrick.solid{ background:var(--brick); color:var(--paper); }
+  .btnPlain{ border:1px solid var(--line); background:transparent; color:var(--ink); }
+
+  .infWrap{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; margin-bottom:14px; }
+  .infWord{ font-family:'IBM Plex Mono', monospace; font-size:17px; font-weight:600; }
+  .infGloss{ flex-basis:100%; font-size:13px; color:var(--ink-soft); }
+  .stampRow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .stamp{ display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:20px; padding:6px 12px; border:2px solid var(--ink); transform:rotate(-1.5deg); animation:stampIn .3s cubic-bezier(.34,1.56,.64,1); max-width:100%; overflow-wrap:anywhere; }
+  .stamp.phrase{ font-family:'Fraunces', Georgia, serif; font-size:21px; }
+  .stamp.word{ font-size:21px; }
+  @keyframes stampIn{ from{ opacity:0; transform:scale(.85) rotate(-2deg); } to{ opacity:1; transform:scale(1) rotate(-1.5deg); } }
+  .speakBtn{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px; padding:0; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--teal); cursor:pointer; vertical-align:middle; }
+  .speakBtn svg{ display:block; width:20px; height:20px; }
+  .speakBtn:hover{ border-color:var(--teal); }
+  .speakBtn.small{ width:34px; height:34px; margin-inline-start:6px; }
+  .speakBtn.small svg{ width:17px; height:17px; }
+
+  .ansInput{ display:block; width:100%; font-family:'IBM Plex Mono', monospace; font-size:18px; line-height:1.4; padding:10px 12px; border:1px solid var(--line); border-radius:4px; background:#fff; color:var(--ink); text-align:left; }
+  .ansInput::placeholder{ font-family:'Vazirmatn', Tahoma, sans-serif; font-size:14px; color:#8A8F99; }
+  .blankInput{ display:inline-block; width:6.5em; max-width:100%; font-family:'IBM Plex Mono', monospace; font-size:18px; line-height:1.4; padding:2px 6px; margin:2px; border:none; border-bottom:2px solid var(--gold); border-radius:3px 3px 0 0; background:#fff; color:var(--ink); text-align:center; vertical-align:baseline; }
+  .ansInput:focus, .blankInput:focus{ outline:2px solid var(--gold); outline-offset:1px; }
+  .umlauts{ display:flex; gap:6px; margin:10px 0; }
+  .ukey{ min-width:44px; min-height:40px; font-family:'IBM Plex Mono', monospace; font-size:17px; border:1px solid var(--line); border-radius:4px; background:transparent; color:var(--ink); cursor:pointer; }
+  .verdict{ border-radius:4px; padding:8px 12px; margin-bottom:12px; font-size:14px; }
+  .verdict.ok{ background:rgba(62,110,99,.1); color:#2E5A50; }
+  .verdict.near{ background:var(--gold-tint); color:#6B4E10; }
+  .verdict.bad{ background:rgba(164,75,63,.09); color:#87382E; }
+  .verdict .vTitle{ font-weight:600; }
+  .verdict .yours, .verdict .why{ font-size:13px; color:var(--ink); margin-top:2px; }
+  .verdict .de{ font-family:'IBM Plex Mono', monospace; }
+
+  .art-der{ color:var(--der); font-weight:600; }
+  .art-die{ color:var(--die); font-weight:600; }
+  .art-das{ color:var(--das); font-weight:600; }
+  .art-pl{ color:var(--ink-soft); font-weight:600; }
+  .plLine{ font-size:13px; color:var(--ink-soft); margin:-4px 0 14px; display:flex; align-items:center; flex-wrap:wrap; gap:4px; }
+  .plLine .de{ font-family:'IBM Plex Mono', monospace; color:var(--ink); }
+  .legend{ font-size:12.5px; color:var(--ink-soft); margin-top:12px; }
+  .legend .de{ font-family:'IBM Plex Mono', monospace; }
+
+  .tableWrap{ margin-top:20px; padding-top:16px; border-top:1px dashed var(--line); }
+  .tableTitle{ font-size:12.5px; color:var(--ink-soft); margin-bottom:8px; }
+  .tableTitle .de{ font-family:'IBM Plex Mono', monospace; color:var(--ink); }
+  .tableScroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -16px; padding:0 16px; }
+  .tableScroll + .tableScroll{ margin-top:6px; }
+  table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  th{ text-align:start; padding:0 6px 6px; color:var(--ink-soft); font-weight:500; white-space:nowrap; }
+  td{ padding:6px; vertical-align:top; }
+  tr.trow{ border-top:1px solid var(--line); }
+  table.conj{ font-family:'IBM Plex Mono', monospace; font-size:12px; }
+  table.conj td{ white-space:nowrap; }
+  td.pron{ color:var(--ink-soft); }
+  table.conj .sp{ padding:0; }
+  table.conj .sp span{ display:inline-block; width:0; }
+  table.conj th:first-child, table.conj td.pron{ position:sticky; left:0; z-index:1; background:var(--paper); box-shadow:1px 0 0 var(--line), 6px 0 6px -4px rgba(35,43,59,.18), -16px 0 0 var(--paper); }
+  .cur{ color:var(--gold); font-weight:600; }
+  .cmdRow{ display:flex; flex-wrap:wrap; gap:6px 14px; font-family:'IBM Plex Mono', monospace; font-size:12.5px; margin-top:12px; }
+  .soft{ color:var(--ink-soft); }
+  .note{ font-size:12.5px; color:var(--ink-soft); margin-top:8px; }
+  .note .de{ font-family:'IBM Plex Mono', monospace; color:var(--ink); }
+  table.fam{ min-width:300px; }
+  .famItem{ margin-bottom:10px; }
+  .famDe{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; }
+  .famFa{ font-size:12.5px; color:var(--ink-soft); }
+
+  .lessonTitle{ font-size:19px; font-weight:600; margin:0 0 10px; line-height:1.6; }
+  .lessonP{ font-size:14.5px; margin:0 0 10px; line-height:1.9; }
+  .lessonP .de, .lessonTable .de, .lessonTitle .de{ font-family:'IBM Plex Mono', monospace; font-size:.9em; background:var(--gold-tint); padding:0 4px; border-radius:2px; }
+  .lessonTable{ margin:6px 0 14px; font-size:13px; }
+  .lessonTable td{ white-space:nowrap; }
+  .egBox{ margin:16px 0; }
+  .egRow{ padding:8px 0; border-top:1px solid var(--line); }
+  .egDeRow{ display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:4px; }
+  .egDe{ font-family:'Fraunces', Georgia, serif; font-size:16px; }
+  .egFa{ font-size:13px; color:var(--ink-soft); }
+  .exHint{ font-size:13px; color:var(--ink-soft); margin-top:6px; text-align:left; font-family:'IBM Plex Mono', 'Vazirmatn', monospace; }
+  .exFa{ font-size:13.5px; color:var(--ink-soft); margin-top:8px; }
+  .blank{ color:var(--gold); }
+  .fullSent{ display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:4px; font-family:'Fraunces', Georgia, serif; font-size:17px; margin:-2px 0 14px; }
+
+  .linkBtn, .skipLink{ display:block; width:100%; min-height:44px; text-align:center; font-family:inherit; font-size:13px; color:var(--ink-soft); text-decoration:underline; margin-top:10px; background:none; border:none; cursor:pointer; padding:10px 6px; }
+  .linkBtn.danger{ color:var(--brick); }
+  .linkRow{ display:flex; justify-content:space-between; gap:8px; }
+  .linkRow .linkBtn{ width:auto; }
+  .empty{ text-align:center; color:var(--ink-soft); padding:30px 0; margin:0; }
+
+  .settings{ margin-top:4px; text-align:center; }
+  .settings summary{ display:inline-block; min-height:44px; padding:11px 10px 8px; cursor:pointer; list-style:none; font-size:13px; color:var(--ink-soft); }
+  .settings summary::-webkit-details-marker{ display:none; }
+  .settings summary svg{ width:16px; height:16px; vertical-align:-3px; margin-inline-end:6px; }
+  .settings[open] summary{ color:var(--ink); }
+  .settingsBody{ text-align:start; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 14px 12px; }
+  .switchRow{ display:flex; align-items:center; gap:10px; min-height:44px; padding:6px 0; cursor:pointer; font-size:13.5px; line-height:1.7; }
+  .switchRow input{ width:20px; height:20px; margin:0; flex:none; accent-color:var(--teal); }
+  .settingsBody .linkBtn{ text-align:start; padding:10px 0; }
+  .resetBox p{ margin:10px 0 8px; font-size:13.5px; color:var(--brick); }
+  .help{ font-size:12.5px; color:var(--ink-soft); margin:10px 0 0; line-height:1.9; }
+  kbd{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; border:1px solid var(--line); border-bottom-width:2px; border-radius:3px; padding:0 5px; background:#fff; color:var(--ink); }
+  @media (hover:none){ .kbdHelp{ display:none; } }
+
+  .feedbackBox{ text-align:center; margin-top:14px; }
+  .feedbackBox a{ display:inline-block; padding:10px 6px; font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-soft); text-decoration:underline; }
+  .feedbackNote{ font-size:13px; color:var(--ink-soft); }
+  .feedbackNote summary{ display:inline-block; padding:10px 6px; cursor:pointer; list-style:none; text-decoration:underline; }
+  .feedbackNote summary::-webkit-details-marker{ display:none; }
+  .feedbackNote p{ margin:4px auto 0; max-width:460px; line-height:1.9; text-align:start; }
+
+  .toast{ position:fixed; left:50%; bottom:max(18px, env(safe-area-inset-bottom)); z-index:10; width:max-content; max-width:min(92vw, 460px); transform:translate(-50%, 16px); background:var(--ink); color:var(--paper); font-size:13.5px; line-height:1.8; text-align:center; padding:9px 16px; border-radius:6px; box-shadow:0 4px 14px rgba(35,43,59,.25); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; }
+  .toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+  button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, .tableScroll:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce){ .card, .stamp{ animation:none; } .toast{ transition:none; } }
+
+  @media (min-width:640px){
+    .wrap{ padding:max(40px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+    h1{ font-size:30px; }
+    .subtitle{ font-size:14px; }
+    .statLine{ font-size:13px; }
+    .tab{ font-size:13.5px; }
+    .card{ padding:26px 26px; }
+    .sentence{ font-size:24px; }
+    .btn{ width:auto; padding:10px 22px; }
+    .stamp{ font-size:23px; }
+    .tableScroll{ margin:0; padding:0; }
+    table{ font-size:13px; }
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="headerRow">
+      <h1 dir="ltr" lang="de">Sprachkiste</h1>
+      <div class="statLine" id="statLine"></div>
+    </div>
+    <p class="subtitle" id="subtitle"></p>
+  </header>
+
+  <nav class="modeTabs" id="modeTabs" aria-label="بخش‌های اپ"></nav>
+
+  <main>
+    <div class="tabs" id="tabs" role="group" aria-label="زمان‌های فعل"></div>
+    <div class="tabs" id="levelTabs" role="group" aria-label="سطح" style="display:none"></div>
+    <div class="tabs" id="subjectTabs" style="display:none"></div>
+    <div class="progress" id="progress"></div>
+
+    <div id="cardHost"><div class="card"><p class="empty">در حال بارگذاری…</p></div></div>
+
+    <button type="button" class="skipLink" id="skipBtn" data-action="skip">رد کردن این کارت</button>
+
+    <details class="settings" id="settings">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4L10.6 6a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L4.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM12 15.4a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8z"/></svg>تنظیمات</summary>
+      <div class="settingsBody" id="settingsBody"></div>
+    </details>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="sr" class="sr" aria-live="polite"></div>
+  </main>
+
+  <footer class="feedbackBox">
+    <a href="mailto:Mh.nofallah@gmail.com" dir="ltr">Mh.nofallah@gmail.com</a>
+    <details class="feedbackNote">
+      <summary>یادداشتی از محمد</summary>
+      <p>سلام! من محمد هستم. <span class="de" dir="ltr" lang="de">Sprachkiste</span> را ساختم تا خودم آلمانی یاد بگیرم، و خوشحال می‌شوم اگر به کار شما هم بیاید. اگر نظر یا پیشنهادی برای بهتر کردن یا گسترش اپ دارید، حتماً برایم بنویسید. اگر هم نسخه جدیدتر اپ را می‌خواهید، کافی است مستقیم به من پیام بدهید تا برایتان بفرستم!</p>
+    </details>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   100 COMMON GERMAN VERBS
+   German fields:
+     i    infinitive (full, including separable prefix)
+     sep  separable prefix
+     p    Präsens: full array of 6 forms, or {index: form} overrides
+     pt   strong Präteritum stem (ging, kam ...)
+     ptw  weak-style Präteritum base (dachte, konnte ...)
+     pp   Partizip II
+     aux  'h' = haben, 's' = sein
+     im   Imperativ du override (without separable prefix)
+     iS   Imperativ Sie stem override (seien)
+     nI   no common imperative
+   Farsi fields (prompt sentences):
+     fa   meaning shown with the infinitive
+     fp   past stem, fr present stem
+     fpre words before the verb (compound verbs), fpj joined prefix (برمی‌گردم)
+     fobj object or complement, nm no «می» in present (داشتن)
+     be   light verb is بودن, st stative (الان / آن موقع), yr yearly (هر سال)
+     fi   [imperative singular, imperative plural]
+   ============================================================ */
+var VERBS = [
+{id:1,i:'sein',p:['bin','bist','ist','sind','seid','sind'],pt:'war',pp:'gewesen',aux:'s',im:'sei',iS:'seien',
+ fa:'بودن',be:1,fp:'بود',fpre:'خوشحال',st:1,fi:['خوشحال باش','خوشحال باشید']},
+{id:2,i:'haben',p:['habe','hast','hat','haben','habt','haben'],ptw:'hatte',pp:'gehabt',aux:'h',im:'hab',
+ fa:'داشتن',fp:'داشت',fr:'دار',nm:1,fpre:'حوصله',st:1,fi:['حوصله داشته باش','حوصله داشته باشید']},
+{id:3,i:'werden',p:['werde','wirst','wird','werden','werdet','werden'],ptw:'wurde',pp:'geworden',aux:'s',nI:1,
+ fa:'شدن',fp:'شد',fr:'شو',fpre:'خسته'},
+{id:4,i:'können',p:['kann','kannst','kann','können','könnt','können'],ptw:'konnte',pp:'gekonnt',aux:'h',nI:1,
+ fa:'توانستن، بلد بودن',fp:'توانست',fr:'توان',st:1},
+{id:5,i:'müssen',p:['muss','musst','muss','müssen','müsst','müssen'],ptw:'musste',pp:'gemusst',aux:'h',nI:1,
+ fa:'مجبور بودن، باید',be:1,fp:'بود',fpre:'مجبور',st:1},
+{id:6,i:'wollen',p:['will','willst','will','wollen','wollt','wollen'],ptw:'wollte',pp:'gewollt',aux:'h',nI:1,
+ fa:'خواستن (قصد داشتن)',fp:'خواست',fr:'خواه',st:1},
+{id:7,i:'sollen',p:['soll','sollst','soll','sollen','sollt','sollen'],ptw:'sollte',pp:'gesollt',aux:'h',nI:1,
+ fa:'موظف بودن، قرار بودن',be:1,fp:'بود',fpre:'موظف',st:1},
+{id:8,i:'dürfen',p:['darf','darfst','darf','dürfen','dürft','dürfen'],ptw:'durfte',pp:'gedurft',aux:'h',nI:1,
+ fa:'اجازه داشتن',fp:'داشت',fr:'دار',nm:1,fpre:'اجازه',st:1},
+{id:9,i:'mögen',p:['mag','magst','mag','mögen','mögt','mögen'],ptw:'mochte',pp:'gemocht',aux:'h',nI:1,
+ fa:'دوست داشتن',fp:'داشت',fr:'دار',nm:1,fobj:'قهوه',fpre:'دوست',st:1},
+{id:10,i:'wissen',p:['weiß','weißt','weiß','wissen','wisst','wissen'],ptw:'wusste',pp:'gewusst',aux:'h',nI:1,
+ fa:'دانستن',fp:'دانست',fr:'دان',fobj:'جواب را',st:1},
+{id:11,i:'gehen',pt:'ging',pp:'gegangen',aux:'s',
+ fa:'رفتن (پیاده)',fp:'رفت',fr:'رو',fobj:'پیاده به پارک',fi:['پیاده به پارک برو','پیاده به پارک بروید']},
+{id:12,i:'kommen',pt:'kam',pp:'gekommen',aux:'s',
+ fa:'آمدن',fp:'آمد',fr:'آی',fobj:'به خانه',fi:['به خانه بیا','به خانه بیایید']},
+{id:13,i:'fahren',p:{1:'fährst',2:'fährt'},pt:'fuhr',pp:'gefahren',aux:'s',
+ fa:'(با وسیله نقلیه) رفتن، رانندگی کردن',fp:'رفت',fr:'رو',fobj:'با قطار به شهر',fi:['با قطار به شهر برو','با قطار به شهر بروید']},
+{id:14,i:'machen',pp:'gemacht',aux:'h',
+ fa:'انجام دادن، درست کردن',fp:'داد',fr:'ده',fobj:'تکالیف را',fpre:'انجام',fi:['تکالیف را انجام بده','تکالیف را انجام بدهید']},
+{id:15,i:'sagen',pp:'gesagt',aux:'h',
+ fa:'گفتن',fp:'گفت',fr:'گوی',fobj:'حقیقت را',fi:['حقیقت را بگو','حقیقت را بگویید']},
+{id:16,i:'sprechen',p:{1:'sprichst',2:'spricht'},pt:'sprach',pp:'gesprochen',aux:'h',im:'sprich',
+ fa:'صحبت کردن',fp:'کرد',fr:'کن',fobj:'آلمانی',fpre:'صحبت',fi:['آلمانی صحبت کن','آلمانی صحبت کنید']},
+{id:17,i:'geben',p:{1:'gibst',2:'gibt'},pt:'gab',pp:'gegeben',aux:'h',im:'gib',
+ fa:'دادن',fp:'داد',fr:'ده',fobj:'کتاب را به معلم',fi:['کتاب را به معلم بده','کتاب را به معلم بدهید']},
+{id:18,i:'nehmen',p:{1:'nimmst',2:'nimmt'},pt:'nahm',pp:'genommen',aux:'h',im:'nimm',
+ fa:'برداشتن، گرفتن',fpj:'بر',fp:'داشت',fr:'دار',fobj:'یک سیب',fi:['یک سیب بردار','یک سیب بردارید']},
+{id:19,i:'sehen',p:{1:'siehst',2:'sieht'},pt:'sah',pp:'gesehen',aux:'h',im:'sieh',
+ fa:'دیدن',fp:'دید',fr:'بین',fobj:'کوه‌ها را',fi:['کوه‌ها را ببین','کوه‌ها را ببینید']},
+{id:20,i:'finden',pt:'fand',pp:'gefunden',aux:'h',
+ fa:'پیدا کردن',fp:'کرد',fr:'کن',fobj:'کلید را',fpre:'پیدا',fi:['کلید را پیدا کن','کلید را پیدا کنید']},
+{id:21,i:'essen',p:{1:'isst',2:'isst'},pt:'aß',pp:'gegessen',aux:'h',im:'iss',
+ fa:'خوردن (غذا)',fp:'خورد',fr:'خور',fobj:'نان',fi:['نان بخور','نان بخورید']},
+{id:22,i:'trinken',pt:'trank',pp:'getrunken',aux:'h',
+ fa:'نوشیدن',fp:'نوشید',fr:'نوش',fobj:'آب',fi:['آب بنوش','آب بنوشید']},
+{id:23,i:'schlafen',p:{1:'schläfst',2:'schläft'},pt:'schlief',pp:'geschlafen',aux:'h',
+ fa:'خوابیدن',fp:'خوابید',fr:'خواب',fobj:'هشت ساعت',fi:['هشت ساعت بخواب','هشت ساعت بخوابید']},
+{id:24,i:'lesen',p:{1:'liest',2:'liest'},pt:'las',pp:'gelesen',aux:'h',im:'lies',
+ fa:'خواندن (متن)',fp:'خواند',fr:'خوان',fobj:'روزنامه',fi:['روزنامه بخوان','روزنامه بخوانید']},
+{id:25,i:'schreiben',pt:'schrieb',pp:'geschrieben',aux:'h',
+ fa:'نوشتن',fp:'نوشت',fr:'نویس',fobj:'ایمیل',fi:['ایمیل بنویس','ایمیل بنویسید']},
+{id:26,i:'hören',pp:'gehört',aux:'h',
+ fa:'گوش دادن، شنیدن',fp:'داد',fr:'ده',fobj:'به موسیقی',fpre:'گوش',fi:['به موسیقی گوش بده','به موسیقی گوش بدهید']},
+{id:27,i:'lernen',pp:'gelernt',aux:'h',
+ fa:'یاد گرفتن',fp:'گرفت',fr:'گیر',fobj:'آلمانی',fpre:'یاد',fi:['آلمانی یاد بگیر','آلمانی یاد بگیرید']},
+{id:28,i:'arbeiten',pp:'gearbeitet',aux:'h',
+ fa:'کار کردن',fp:'کرد',fr:'کن',fobj:'در دفتر',fpre:'کار',fi:['در دفتر کار کن','در دفتر کار کنید']},
+{id:29,i:'wohnen',pp:'gewohnt',aux:'h',nI:1,
+ fa:'سکونت داشتن، ساکن بودن',be:1,fp:'بود',fobj:'در برلین',fpre:'ساکن',st:1},
+{id:30,i:'leben',pp:'gelebt',aux:'h',
+ fa:'زندگی کردن',fp:'کرد',fr:'کن',fobj:'خوب',fpre:'زندگی',st:1,fi:['خوب زندگی کن','خوب زندگی کنید']},
+{id:31,i:'kaufen',pp:'gekauft',aux:'h',
+ fa:'خریدن',fp:'خرید',fr:'خر',fobj:'نان',fi:['نان بخر','نان بخرید']},
+{id:32,i:'bezahlen',pp:'bezahlt',aux:'h',
+ fa:'پرداخت کردن',fp:'کرد',fr:'کن',fobj:'صورت‌حساب را',fpre:'پرداخت',fi:['صورت‌حساب را پرداخت کن','صورت‌حساب را پرداخت کنید']},
+{id:33,i:'brauchen',pp:'gebraucht',aux:'h',nI:1,
+ fa:'لازم داشتن',fp:'داشت',fr:'دار',nm:1,fobj:'کمک',fpre:'لازم',st:1},
+{id:34,i:'suchen',pp:'gesucht',aux:'h',
+ fa:'دنبال (چیزی) گشتن',fp:'گشت',fr:'گرد',fpre:'دنبال کلید',fi:['دنبال کلید بگرد','دنبال کلید بگردید']},
+{id:35,i:'denken',ptw:'dachte',pp:'gedacht',aux:'h',
+ fa:'فکر کردن',fp:'کرد',fr:'کن',fobj:'به آینده',fpre:'فکر',fi:['به آینده فکر کن','به آینده فکر کنید']},
+{id:36,i:'glauben',pp:'geglaubt',aux:'h',
+ fa:'باور کردن، فکر کردن',fp:'کرد',fr:'کن',fobj:'این داستان را',fpre:'باور',st:1,fi:['این داستان را باور کن','این داستان را باور کنید']},
+{id:37,i:'verstehen',pt:'verstand',pp:'verstanden',aux:'h',nI:1,
+ fa:'فهمیدن',fp:'فهمید',fr:'فهم',fobj:'سؤال را',st:1},
+{id:38,i:'fragen',pp:'gefragt',aux:'h',
+ fa:'پرسیدن',fp:'پرسید',fr:'پرس',fobj:'از معلم',fi:['از معلم بپرس','از معلم بپرسید']},
+{id:39,i:'antworten',pp:'geantwortet',aux:'h',
+ fa:'جواب دادن',fp:'داد',fr:'ده',fobj:'به ایمیل',fpre:'جواب',fi:['به ایمیل جواب بده','به ایمیل جواب بدهید']},
+{id:40,i:'helfen',p:{1:'hilfst',2:'hilft'},pt:'half',pp:'geholfen',aux:'h',im:'hilf',
+ fa:'کمک کردن',fp:'کرد',fr:'کن',fobj:'به همسایه',fpre:'کمک',fi:['به همسایه کمک کن','به همسایه کمک کنید']},
+{id:41,i:'spielen',pp:'gespielt',aux:'h',
+ fa:'بازی کردن',fp:'کرد',fr:'کن',fobj:'فوتبال',fpre:'بازی',fi:['فوتبال بازی کن','فوتبال بازی کنید']},
+{id:42,i:'laufen',p:{1:'läufst',2:'läuft'},pt:'lief',pp:'gelaufen',aux:'s',
+ fa:'دویدن، پیاده رفتن',fp:'دوید',fr:'دو',fobj:'در پارک',fi:['در پارک بدو','در پارک بدوید']},
+{id:43,i:'bleiben',pt:'blieb',pp:'geblieben',aux:'s',
+ fa:'ماندن',fp:'ماند',fr:'مان',fobj:'در خانه',fi:['در خانه بمان','در خانه بمانید']},
+{id:44,i:'stehen',pt:'stand',pp:'gestanden',aux:'h',
+ fa:'ایستادن، ایستاده بودن',fp:'ایستاد',fr:'ایست',fobj:'در صف',fi:['در صف بایست','در صف بایستید']},
+{id:45,i:'sitzen',pt:'saß',pp:'gesessen',aux:'h',nI:1,
+ fa:'نشستن، نشسته بودن',fp:'نشست',fr:'نشین',fobj:'روی صندلی'},
+{id:46,i:'liegen',pt:'lag',pp:'gelegen',aux:'h',nI:1,
+ fa:'دراز کشیدن، قرار داشتن',fp:'کشید',fr:'کش',fobj:'روی تخت',fpre:'دراز'},
+{id:47,i:'öffnen',pp:'geöffnet',aux:'h',
+ fa:'باز کردن',fp:'کرد',fr:'کن',fobj:'پنجره را',fpre:'باز',fi:['پنجره را باز کن','پنجره را باز کنید']},
+{id:48,i:'schließen',pt:'schloss',pp:'geschlossen',aux:'h',
+ fa:'بستن',fp:'بست',fr:'بند',fobj:'در را',fi:['در را ببند','در را ببندید']},
+{id:49,i:'beginnen',pt:'begann',pp:'begonnen',aux:'h',
+ fa:'شروع کردن',fp:'کرد',fr:'کن',fobj:'کلاس را',fpre:'شروع',fi:['کلاس را شروع کن','کلاس را شروع کنید']},
+{id:50,i:'anfangen',sep:'an',p:{1:'fängst',2:'fängt'},pt:'fing',pp:'angefangen',aux:'h',
+ fa:'شروع کردن',fp:'کرد',fr:'کن',fobj:'کار را',fpre:'شروع',fi:['کار را شروع کن','کار را شروع کنید']},
+{id:51,i:'aufstehen',sep:'auf',pt:'stand',pp:'aufgestanden',aux:'s',
+ fa:'بلند شدن (از رختخواب)',fp:'شد',fr:'شو',fobj:'ساعت هفت',fpre:'بلند',fi:['ساعت هفت بلند شو','ساعت هفت بلند شوید']},
+{id:52,i:'einkaufen',sep:'ein',pp:'eingekauft',aux:'h',
+ fa:'خرید کردن',fp:'کرد',fr:'کن',fobj:'در سوپرمارکت',fpre:'خرید',fi:['در سوپرمارکت خرید کن','در سوپرمارکت خرید کنید']},
+{id:53,i:'anrufen',sep:'an',pt:'rief',pp:'angerufen',aux:'h',
+ fa:'تلفن زدن',fp:'زد',fr:'زن',fobj:'به مادرم',fpre:'زنگ',fi:['به مادرت زنگ بزن','به مادرتان زنگ بزنید']},
+{id:54,i:'fernsehen',sep:'fern',p:{1:'siehst',2:'sieht'},pt:'sah',pp:'ferngesehen',aux:'h',im:'sieh',
+ fa:'تلویزیون تماشا کردن',fp:'کرد',fr:'کن',fpre:'تلویزیون تماشا',fi:['تلویزیون تماشا کن','تلویزیون تماشا کنید']},
+{id:55,i:'mitkommen',sep:'mit',pt:'kam',pp:'mitgekommen',aux:'s',
+ fa:'همراه آمدن',fp:'آمد',fr:'آی',fpre:'همراه',fi:['همراه بیا','همراه بیایید']},
+{id:56,i:'ankommen',sep:'an',pt:'kam',pp:'angekommen',aux:'s',nI:1,
+ fa:'رسیدن',fp:'رسید',fr:'رس',fobj:'به ایستگاه'},
+{id:57,i:'abfahren',sep:'ab',p:{1:'fährst',2:'fährt'},pt:'fuhr',pp:'abgefahren',aux:'s',
+ fa:'حرکت کردن (وسیله نقلیه)',fp:'کرد',fr:'کن',fobj:'ساعت هشت',fpre:'حرکت',fi:['ساعت هشت حرکت کن','ساعت هشت حرکت کنید']},
+{id:58,i:'einladen',sep:'ein',p:{1:'lädst',2:'lädt'},pt:'lud',pp:'eingeladen',aux:'h',
+ fa:'دعوت کردن',fp:'کرد',fr:'کن',fobj:'دوستانم را',fpre:'دعوت',fi:['دوستانت را دعوت کن','دوستانتان را دعوت کنید']},
+{id:59,i:'vergessen',p:{1:'vergisst',2:'vergisst'},pt:'vergaß',pp:'vergessen',aux:'h',im:'vergiss',
+ fa:'فراموش کردن',fp:'کرد',fr:'کن',fobj:'اسم‌ها را',fpre:'فراموش',fi:['آن را فراموش کن','آن را فراموش کنید']},
+{id:60,i:'verlieren',pt:'verlor',pp:'verloren',aux:'h',nI:1,
+ fa:'گم کردن، از دست دادن',fp:'کرد',fr:'کن',fobj:'کلیدم را',fpre:'گم'},
+{id:61,i:'gewinnen',pt:'gewann',pp:'gewonnen',aux:'h',
+ fa:'بردن، برنده شدن',fp:'برد',fr:'بر',fobj:'مسابقه را',yr:1,fi:['مسابقه را ببر','مسابقه را ببرید']},
+{id:62,i:'treffen',p:{1:'triffst',2:'trifft'},pt:'traf',pp:'getroffen',aux:'h',im:'triff',
+ fa:'ملاقات کردن، دیدن',fp:'کرد',fr:'کن',fobj:'دوستم را',fpre:'ملاقات',fi:['دوستت را ملاقات کن','دوستتان را ملاقات کنید']},
+{id:63,i:'bringen',ptw:'brachte',pp:'gebracht',aux:'h',
+ fa:'آوردن',fp:'آورد',fr:'آور',fobj:'قهوه',fi:['قهوه بیاور','قهوه بیاورید']},
+{id:64,i:'tragen',p:{1:'trägst',2:'trägt'},pt:'trug',pp:'getragen',aux:'h',
+ fa:'حمل کردن، پوشیدن',fp:'کرد',fr:'کن',fobj:'چمدان را',fpre:'حمل',fi:['چمدان را حمل کن','چمدان را حمل کنید']},
+{id:65,i:'waschen',p:{1:'wäschst',2:'wäscht'},pt:'wusch',pp:'gewaschen',aux:'h',
+ fa:'شستن',fp:'شست',fr:'شوی',fobj:'ماشین را',fi:['ماشین را بشوی','ماشین را بشویید']},
+{id:66,i:'kochen',pp:'gekocht',aux:'h',
+ fa:'آشپزی کردن، پختن',fp:'کرد',fr:'کن',fpre:'آشپزی',fi:['آشپزی کن','آشپزی کنید']},
+{id:67,i:'reisen',pp:'gereist',aux:'s',im:'reise',
+ fa:'سفر کردن',fp:'کرد',fr:'کن',fobj:'به آلمان',fpre:'سفر',yr:1,fi:['به آلمان سفر کن','به آلمان سفر کنید']},
+{id:68,i:'fliegen',pt:'flog',pp:'geflogen',aux:'s',
+ fa:'پرواز کردن، با هواپیما رفتن',fp:'کرد',fr:'کن',fobj:'به برلین',fpre:'پرواز',yr:1,fi:['به برلین پرواز کن','به برلین پرواز کنید']},
+{id:69,i:'schwimmen',pt:'schwamm',pp:'geschwommen',aux:'s',
+ fa:'شنا کردن',fp:'کرد',fr:'کن',fobj:'در استخر',fpre:'شنا',fi:['در استخر شنا کن','در استخر شنا کنید']},
+{id:70,i:'singen',pt:'sang',pp:'gesungen',aux:'h',
+ fa:'آواز خواندن',fp:'خواند',fr:'خوان',fpre:'آواز',fi:['آواز بخوان','آواز بخوانید']},
+{id:71,i:'tanzen',pp:'getanzt',aux:'h',
+ fa:'رقصیدن',fp:'رقصید',fr:'رقص',fi:['برقص','برقصید']},
+{id:72,i:'lachen',pp:'gelacht',aux:'h',
+ fa:'خندیدن',fp:'خندید',fr:'خند',fi:['بخند','بخندید']},
+{id:73,i:'warten',pp:'gewartet',aux:'h',
+ fa:'منتظر ماندن',fp:'ماند',fr:'مان',fpre:'منتظر اتوبوس',fi:['منتظر اتوبوس بمان','منتظر اتوبوس بمانید']},
+{id:74,i:'zeigen',pp:'gezeigt',aux:'h',
+ fa:'نشان دادن',fp:'داد',fr:'ده',fobj:'عکس‌ها را',fpre:'نشان',fi:['عکس‌ها را نشان بده','عکس‌ها را نشان بدهید']},
+{id:75,i:'erklären',pp:'erklärt',aux:'h',
+ fa:'توضیح دادن',fp:'داد',fr:'ده',fobj:'قاعده را',fpre:'توضیح',fi:['قاعده را توضیح بده','قاعده را توضیح بدهید']},
+{id:76,i:'erzählen',pp:'erzählt',aux:'h',
+ fa:'تعریف کردن (داستان)',fp:'کرد',fr:'کن',fobj:'یک داستان',fpre:'تعریف',fi:['یک داستان تعریف کن','یک داستان تعریف کنید']},
+{id:77,i:'besuchen',pp:'besucht',aux:'h',
+ fa:'دیدن کردن از، سر زدن به',fp:'زد',fr:'زن',fobj:'به مادربزرگم',fpre:'سر',fi:['به مادربزرگت سر بزن','به مادربزرگتان سر بزنید']},
+{id:78,i:'bekommen',pt:'bekam',pp:'bekommen',aux:'h',nI:1,
+ fa:'گرفتن، دریافت کردن',fp:'گرفت',fr:'گیر',fobj:'نامه'},
+{id:79,i:'versuchen',pp:'versucht',aux:'h',
+ fa:'سعی کردن، امتحان کردن',fp:'کرد',fr:'کن',fpre:'سعی',fi:['سعی کن','سعی کنید']},
+{id:80,i:'studieren',pp:'studiert',aux:'h',
+ fa:'در دانشگاه درس خواندن',fp:'خواند',fr:'خوان',fobj:'در دانشگاه',fpre:'درس',fi:['در دانشگاه درس بخوان','در دانشگاه درس بخوانید']},
+{id:81,i:'lieben',pp:'geliebt',aux:'h',nI:1,
+ fa:'عاشق بودن، دوست داشتن',be:1,fp:'بود',fpre:'عاشق موسیقی',st:1},
+{id:82,i:'hoffen',pp:'gehofft',aux:'h',nI:1,
+ fa:'امیدوار بودن',be:1,fp:'بود',fpre:'امیدوار',st:1},
+{id:83,i:'fühlen',pp:'gefühlt',aux:'h',nI:1,
+ fa:'احساس کردن',fp:'کرد',fr:'کن',fobj:'سرما را',fpre:'احساس',st:1},
+{id:84,i:'feiern',pp:'gefeiert',aux:'h',im:'feiere',
+ fa:'جشن گرفتن',fp:'گرفت',fr:'گیر',fobj:'تولدم را',fpre:'جشن',yr:1,fi:['تولدت را جشن بگیر','تولدتان را جشن بگیرید']},
+{id:85,i:'bestellen',pp:'bestellt',aux:'h',
+ fa:'سفارش دادن',fp:'داد',fr:'ده',fobj:'پیتزا',fpre:'سفارش',fi:['پیتزا سفارش بده','پیتزا سفارش بدهید']},
+{id:86,i:'entscheiden',pt:'entschied',pp:'entschieden',aux:'h',
+ fa:'تصمیم گرفتن',fp:'گرفت',fr:'گیر',fpre:'تصمیم',fi:['تصمیم بگیر','تصمیم بگیرید']},
+{id:87,i:'tun',p:['tue','tust','tut','tun','tut','tun'],pt:'tat',pp:'getan',aux:'h',im:'tu',
+ fa:'انجام دادن، کردن',fp:'داد',fr:'ده',fobj:'کار خوبی',fpre:'انجام',fi:['کار خوبی انجام بده','کار خوبی انجام بدهید']},
+{id:88,i:'telefonieren',pp:'telefoniert',aux:'h',
+ fa:'تلفنی صحبت کردن',fp:'کرد',fr:'کن',fobj:'با برادرم',fpre:'تلفنی صحبت',fi:['با برادرت تلفنی صحبت کن','با برادرتان تلفنی صحبت کنید']},
+{id:89,i:'wiederholen',pp:'wiederholt',aux:'h',
+ fa:'تکرار کردن',fp:'کرد',fr:'کن',fobj:'کلمه‌ها را',fpre:'تکرار',fi:['کلمه‌ها را تکرار کن','کلمه‌ها را تکرار کنید']},
+{id:90,i:'üben',pp:'geübt',aux:'h',
+ fa:'تمرین کردن',fp:'کرد',fr:'کن',fobj:'تلفظ را',fpre:'تمرین',fi:['تلفظ را تمرین کن','تلفظ را تمرین کنید']},
+{id:91,i:'frühstücken',pp:'gefrühstückt',aux:'h',
+ fa:'صبحانه خوردن',fp:'خورد',fr:'خور',fpre:'صبحانه',fi:['صبحانه بخور','صبحانه بخورید']},
+{id:92,i:'kennen',ptw:'kannte',pp:'gekannt',aux:'h',nI:1,
+ fa:'شناختن',fp:'شناخت',fr:'شناس',fobj:'این شهر را',st:1},
+{id:93,i:'schicken',pp:'geschickt',aux:'h',
+ fa:'فرستادن',fp:'فرستاد',fr:'فرست',fobj:'یک پیام',fi:['یک پیام بفرست','یک پیام بفرستید']},
+{id:94,i:'verkaufen',pp:'verkauft',aux:'h',
+ fa:'فروختن',fp:'فروخت',fr:'فروش',fobj:'میوه',fi:['میوه بفروش','میوه بفروشید']},
+{id:95,i:'putzen',pp:'geputzt',aux:'h',
+ fa:'تمیز کردن',fp:'کرد',fr:'کن',fobj:'آشپزخانه را',fpre:'تمیز',fi:['آشپزخانه را تمیز کن','آشپزخانه را تمیز کنید']},
+{id:96,i:'duschen',pp:'geduscht',aux:'h',
+ fa:'دوش گرفتن',fp:'گرفت',fr:'گیر',fpre:'دوش',fi:['دوش بگیر','دوش بگیرید']},
+{id:97,i:'zurückkommen',sep:'zurück',pt:'kam',pp:'zurückgekommen',aux:'s',
+ fa:'برگشتن',fpj:'بر',fp:'گشت',fr:'گرد',fobj:'به خانه',fi:['به خانه برگرد','به خانه برگردید']},
+{id:98,i:'aufräumen',sep:'auf',pp:'aufgeräumt',aux:'h',
+ fa:'مرتب کردن',fp:'کرد',fr:'کن',fobj:'اتاقم را',fpre:'مرتب',fi:['اتاقت را مرتب کن','اتاقتان را مرتب کنید']},
+{id:99,i:'anziehen',sep:'an',pt:'zog',pp:'angezogen',aux:'h',
+ fa:'پوشیدن (لباس)',fp:'پوشید',fr:'پوش',fobj:'کاپشن',fi:['کاپشن بپوش','کاپشن بپوشید']},
+{id:100,i:'kennenlernen',sep:'kennen',pp:'kennengelernt',aux:'h',
+ fa:'آشنا شدن با',fp:'شد',fr:'شو',fobj:'با آدم‌های جدید',fpre:'آشنا',fi:['با آدم‌های جدید آشنا شو','با آدم‌های جدید آشنا شوید']}
+];
+
+/* ============================================================
+   WORD FAMILIES: nouns (n), adjectives (a), adverbs (d)
+   built on the verbs above. [verb, type, German, Farsi, pluralOnly]
+   ============================================================ */
+var FAMILY = [
+['sein','n','das Sein','هستی، وجود'],
+['können','n','das Können','توانایی، مهارت'],
+['wollen','n','der Wille','اراده'],
+['mögen','a','möglich','ممکن'],
+['mögen','n','die Möglichkeit','امکان'],
+['wissen','n','das Wissen','دانش'],
+['wissen','n','die Wissenschaft','علم'],
+['gehen','n','der Gang','راهرو؛ راه رفتن'],
+['gehen','n','der Fußgänger','عابر پیاده'],
+['fahren','n','die Fahrt','سفر، مسیر (با وسیله نقلیه)'],
+['fahren','n','der Fahrer','راننده'],
+['fahren','n','die Fahrkarte','بلیت'],
+['sagen','n','die Aussage','گفته، اظهار'],
+['sprechen','n','die Sprache','زبان'],
+['sprechen','n','das Gespräch','گفتگو'],
+['sprechen','n','der Sprecher','گوینده'],
+['geben','n','die Gabe','هدیه؛ استعداد'],
+['sehen','n','die Sicht','دید، منظره'],
+['sehen','a','sichtbar','قابل دیدن'],
+['sehen','n','die Sehenswürdigkeit','جاذبه دیدنی'],
+['finden','n','der Fund','یافته'],
+['essen','n','das Essen','غذا'],
+['essen','a','essbar','خوراکی، قابل خوردن'],
+['trinken','n','das Getränk','نوشیدنی'],
+['trinken','n','das Trinkgeld','انعام'],
+['schlafen','n','der Schlaf','خواب'],
+['schlafen','n','das Schlafzimmer','اتاق خواب'],
+['schlafen','a','schläfrig','خواب‌آلود'],
+['lesen','n','der Leser','خواننده (متن)'],
+['lesen','a','lesbar','خوانا'],
+['schreiben','n','die Schrift','خط، نوشتار'],
+['schreiben','n','der Schreibtisch','میز تحریر'],
+['schreiben','a','schriftlich','کتبی'],
+['hören','n','der Hörer','شنونده؛ گوشی تلفن'],
+['hören','a','hörbar','قابل شنیدن'],
+['arbeiten','n','die Arbeit','کار'],
+['arbeiten','n','der Arbeiter','کارگر'],
+['arbeiten','a','arbeitslos','بیکار'],
+['wohnen','n','die Wohnung','آپارتمان'],
+['wohnen','n','der Bewohner','ساکن'],
+['wohnen','n','das Wohnzimmer','اتاق نشیمن'],
+['leben','n','das Leben','زندگی'],
+['leben','n','die Lebensmittel','مواد غذایی',1],
+['leben','a','lebendig','زنده، سرزنده'],
+['kaufen','n','der Kauf','خرید'],
+['kaufen','n','der Käufer','خریدار'],
+['bezahlen','n','die Bezahlung','پرداخت'],
+['brauchen','a','brauchbar','قابل استفاده'],
+['suchen','n','die Suche','جستجو'],
+['denken','n','der Gedanke','فکر، اندیشه'],
+['denken','a','nachdenklich','متفکر'],
+['glauben','n','der Glaube','ایمان، باور'],
+['glauben','a','unglaublich','باورنکردنی'],
+['verstehen','n','das Verständnis','درک'],
+['verstehen','n','das Missverständnis','سوءتفاهم'],
+['verstehen','a','verständlich','قابل فهم'],
+['fragen','n','die Frage','سؤال'],
+['fragen','n','der Fragebogen','پرسشنامه'],
+['antworten','n','die Antwort','جواب'],
+['helfen','n','die Hilfe','کمک'],
+['helfen','a','hilfreich','مفید'],
+['helfen','a','hilfsbereit','اهل کمک'],
+['spielen','n','das Spiel','بازی'],
+['spielen','n','der Spieler','بازیکن'],
+['laufen','n','der Lauf','دو؛ جریان'],
+['laufen','n','der Läufer','دونده'],
+['laufen','a','laufend','جاری'],
+['stehen','n','der Stand','غرفه؛ وضعیت'],
+['stehen','a','ständig','دائمی، مدام'],
+['sitzen','n','der Sitz','صندلی (خودرو)؛ مقر'],
+['sitzen','n','der Sitzplatz','جای نشستن'],
+['liegen','n','die Lage','موقعیت، وضعیت'],
+['öffnen','n','die Öffnungszeiten','ساعت‌های کاری',1],
+['öffnen','a','offen','باز'],
+['schließen','n','der Schluss','پایان'],
+['schließen','a','geschlossen','بسته'],
+['schließen','d','schließlich','سرانجام'],
+['beginnen','n','der Beginn','آغاز'],
+['anfangen','n','der Anfang','شروع'],
+['anfangen','n','der Anfänger','مبتدی'],
+['anfangen','d','anfangs','در ابتدا'],
+['einkaufen','n','der Einkauf','خرید'],
+['einkaufen','n','der Einkaufswagen','چرخ خرید'],
+['anrufen','n','der Anruf','تماس تلفنی'],
+['anrufen','n','der Anrufbeantworter','پیغام‌گیر تلفن'],
+['fernsehen','n','das Fernsehen','تلویزیون (برنامه‌ها)'],
+['fernsehen','n','der Fernseher','دستگاه تلویزیون'],
+['ankommen','n','die Ankunft','ورود، رسیدن'],
+['abfahren','n','die Abfahrt','حرکت (وسیله نقلیه)'],
+['einladen','n','die Einladung','دعوت'],
+['vergessen','a','vergesslich','فراموشکار'],
+['verlieren','n','der Verlust','ضرر، فقدان'],
+['verlieren','n','der Verlierer','بازنده'],
+['gewinnen','n','der Gewinn','سود؛ جایزه'],
+['gewinnen','n','der Gewinner','برنده'],
+['treffen','n','das Treffen','دیدار، جلسه'],
+['treffen','n','der Treffpunkt','محل قرار'],
+['tragen','a','tragbar','قابل حمل'],
+['waschen','n','die Wäsche','لباس‌های شستنی'],
+['waschen','n','die Waschmaschine','ماشین لباسشویی'],
+['kochen','n','der Koch','آشپز'],
+['kochen','n','das Kochbuch','کتاب آشپزی'],
+['reisen','n','die Reise','سفر'],
+['reisen','n','das Reisebüro','آژانس مسافرتی'],
+['fliegen','n','der Flug','پرواز'],
+['fliegen','n','der Flughafen','فرودگاه'],
+['fliegen','n','das Flugzeug','هواپیما'],
+['schwimmen','n','das Schwimmbad','استخر'],
+['schwimmen','n','der Schwimmer','شناگر'],
+['singen','n','der Sänger','خواننده (آواز)'],
+['singen','n','der Gesang','آواز'],
+['tanzen','n','der Tanz','رقص'],
+['tanzen','n','der Tänzer','رقصنده'],
+['lachen','n','das Lachen','خنده'],
+['lachen','a','lächerlich','مسخره'],
+['warten','n','das Wartezimmer','اتاق انتظار'],
+['zeigen','n','der Zeiger','عقربه'],
+['erklären','n','die Erklärung','توضیح'],
+['erzählen','n','die Erzählung','داستان، روایت'],
+['besuchen','n','der Besuch','دیدار؛ مهمان'],
+['besuchen','n','der Besucher','بازدیدکننده'],
+['versuchen','n','der Versuch','تلاش؛ آزمایش'],
+['studieren','n','das Studium','تحصیل دانشگاهی'],
+['studieren','n','der Student','دانشجو'],
+['lieben','n','die Liebe','عشق'],
+['lieben','a','lieb','مهربان، عزیز'],
+['lieben','a','beliebt','محبوب'],
+['hoffen','n','die Hoffnung','امید'],
+['hoffen','d','hoffentlich','امیدوارم که'],
+['fühlen','n','das Gefühl','احساس'],
+['feiern','n','die Feier','جشن'],
+['feiern','n','der Feiertag','روز تعطیل رسمی'],
+['bestellen','n','die Bestellung','سفارش'],
+['entscheiden','n','die Entscheidung','تصمیم'],
+['tun','n','die Tat','عمل، کار'],
+['telefonieren','n','das Telefon','تلفن'],
+['telefonieren','n','das Telefonat','مکالمه تلفنی'],
+['wiederholen','n','die Wiederholung','تکرار'],
+['üben','n','die Übung','تمرین'],
+['frühstücken','n','das Frühstück','صبحانه'],
+['kennen','a','bekannt','معروف؛ آشنا'],
+['kennen','n','die Kenntnisse','دانسته‌ها، مهارت‌ها',1],
+['verkaufen','n','der Verkauf','فروش'],
+['verkaufen','n','der Verkäufer','فروشنده'],
+['duschen','n','die Dusche','دوش'],
+['zurückkommen','n','die Rückkehr','بازگشت'],
+['anziehen','n','der Anzug','کت و شلوار']
+];
+var FAMILY_BY_VERB = {};
+FAMILY.forEach(function(f){
+  (FAMILY_BY_VERB[f[0]] = FAMILY_BY_VERB[f[0]] || []).push({pos:f[1], de:f[2], fa:f[3], pl:!!f[4]});
+});
+
+/* ============================================================
+   EVERYDAY PHRASES (Farsi prompt -> German answer)
+   ============================================================ */
+function phraseSet(lv, arr){ return arr.map(function(p){ return {fa:p[0], de:p[1], lv:lv}; }); }
+var PHRASES = [].concat(
+phraseSet('A1', [
+['سلام!','Hallo!'],
+['صبح بخیر!','Guten Morgen!'],
+['روز بخیر!','Guten Tag!'],
+['عصر بخیر!','Guten Abend!'],
+['شب بخیر!','Gute Nacht!'],
+['خداحافظ! (رسمی)','Auf Wiedersehen!'],
+['خداحافظ! (خودمانی)','Tschüss!'],
+['بعداً می‌بینمت!','Bis später!'],
+['تا فردا!','Bis morgen!'],
+['حالت چطور است؟','Wie geht es dir?'],
+['حال شما چطور است؟ (رسمی)','Wie geht es Ihnen?'],
+['خوبم، ممنون.','Mir geht es gut, danke.'],
+['و تو؟','Und dir?'],
+['اسمت چیست؟','Wie heißt du?'],
+['اسم شما چیست؟ (رسمی)','Wie heißen Sie?'],
+['اسم من آنا است.','Ich heiße Anna.'],
+['از آشنایی‌تان خوشوقتم.','Freut mich!'],
+['اهل کجایی؟','Woher kommst du?'],
+['من اهل ایران هستم.','Ich komme aus dem Iran.'],
+['کجا زندگی می‌کنی؟','Wo wohnst du?'],
+['من در برلین زندگی می‌کنم.','Ich wohne in Berlin.'],
+['چند سال داری؟','Wie alt bist du?'],
+['من سی سال دارم.','Ich bin dreißig Jahre alt.'],
+['به چه زبان‌هایی صحبت می‌کنی؟','Welche Sprachen sprichst du?'],
+['لطفاً.','Bitte.'],
+['ممنون!','Danke!'],
+['خیلی ممنون!','Vielen Dank!'],
+['خواهش می‌کنم! (در جواب تشکر)','Gern geschehen!'],
+['ببخشید! (برای جلب توجه)','Entschuldigung!'],
+['متأسفم.','Es tut mir leid.'],
+['بله.','Ja.'],
+['نه.','Nein.'],
+['شاید.','Vielleicht.'],
+['باشه، قبول.','In Ordnung.'],
+['متوجه نمی‌شوم.','Ich verstehe das nicht.'],
+['لطفاً تکرار کنید.','Bitte wiederholen Sie das.'],
+['می‌شود لطفاً آهسته‌تر صحبت کنید؟','Können Sie bitte langsamer sprechen?'],
+['من کمی آلمانی صحبت می‌کنم.','Ich spreche ein bisschen Deutsch.'],
+['انگلیسی صحبت می‌کنید؟','Sprechen Sie Englisch?'],
+['این به آلمانی چه می‌شود؟','Wie heißt das auf Deutsch?'],
+['این یعنی چه؟','Was bedeutet das?'],
+['این را چطور می‌نویسند؟','Wie schreibt man das?'],
+['به کمک احتیاج دارم.','Ich brauche Hilfe.'],
+['می‌توانید به من کمک کنید؟','Können Sie mir helfen?'],
+['دستشویی کجاست؟','Wo ist die Toilette?'],
+['ایستگاه قطار کجاست؟','Wo ist der Bahnhof?'],
+['چطور به مرکز شهر بروم؟','Wie komme ich ins Zentrum?'],
+['مستقیم بروید.','Gehen Sie geradeaus.'],
+['به چپ بپیچید.','Biegen Sie links ab.'],
+['به راست بپیچید.','Biegen Sie rechts ab.'],
+['نزدیک است.','Es ist in der Nähe.'],
+['دور است.','Es ist weit weg.'],
+['ساعت چند است؟','Wie spät ist es?'],
+['ساعت سه است.','Es ist drei Uhr.'],
+['امروز چه روزی است؟','Welcher Tag ist heute?'],
+['امروز دوشنبه است.','Heute ist Montag.'],
+['این چند است؟','Was kostet das?'],
+['این خیلی گران است.','Das ist zu teuer.'],
+['این را برمی‌دارم.','Ich nehme das.'],
+['می‌توانم با کارت پرداخت کنم؟','Kann ich mit Karte bezahlen?'],
+['یک قهوه، لطفاً.','Einen Kaffee, bitte.'],
+['یک لیوان آب، لطفاً.','Ein Glas Wasser, bitte.'],
+['صورت‌حساب، لطفاً.','Die Rechnung, bitte.'],
+['نوش جان!','Guten Appetit!'],
+['خیلی خوشمزه بود.','Es hat sehr gut geschmeckt.'],
+['من گوشت نمی‌خورم.','Ich esse kein Fleisch.'],
+['گرسنه‌ام.','Ich habe Hunger.'],
+['تشنه‌ام.','Ich habe Durst.'],
+['خسته‌ام.','Ich bin müde.'],
+['سردم است.','Mir ist kalt.'],
+['حالم خوب نیست.','Mir geht es nicht gut.'],
+['سرم درد می‌کند.','Ich habe Kopfschmerzen.'],
+['به دکتر احتیاج دارم.','Ich brauche einen Arzt.'],
+['یک لحظه، لطفاً.','Einen Moment, bitte.'],
+['الان می‌آیم.','Ich komme gleich.'],
+['بیا برویم!','Lass uns gehen!'],
+['مشکلی نیست.','Kein Problem.'],
+['اشکالی ندارد.','Das macht nichts.'],
+['نمی‌دانم.','Ich weiß es nicht.'],
+['فکر می‌کنم همین‌طور است.','Ich glaube schon.'],
+['خوش بگذرد!','Viel Spaß!'],
+['موفق باشی!','Viel Erfolg!'],
+['تولدت مبارک!','Alles Gute zum Geburtstag!'],
+['تبریک می‌گویم!','Herzlichen Glückwunsch!'],
+['سفر خوش!','Gute Reise!'],
+['آخر هفته خوبی داشته باشی!','Schönes Wochenende!'],
+['روز خوبی داشته باشید!','Einen schönen Tag noch!'],
+['به سلامتی!','Prost!'],
+['خوش آمدید!','Herzlich willkommen!'],
+['بفرمایید داخل!','Kommen Sie herein!'],
+['شغلت چیست؟','Was bist du von Beruf?'],
+['من در یک دفتر کار می‌کنم.','Ich arbeite in einem Büro.'],
+['شماره تلفنت چند است؟','Wie ist deine Telefonnummer?'],
+['متأهل هستی؟','Bist du verheiratet?'],
+['بچه داری؟','Hast du Kinder?'],
+['هوا خوب است.','Das Wetter ist schön.'],
+['باران می‌آید.','Es regnet.'],
+['ببخشید، این‌جا خالی است؟','Entschuldigung, ist hier noch frei?'],
+['یک بلیت به مونیخ، لطفاً.','Eine Fahrkarte nach München, bitte.'],
+['قطار کی حرکت می‌کند؟','Wann fährt der Zug ab?']
+])
+);
+
+/* ============================================================
+   VOCABULARY by topic and level (Farsi prompt -> German answer)
+   Entry: [German with article, plural ('' none, '*' plural only), Farsi, topic]
+   ============================================================ */
+var VCAT = {
+  t:'زمان و اعداد', i:'اطلاعات شخصی', r:'خانواده و روابط', b:'بدن و ظاهر',
+  f:'شخصیت و احساس', e:'غذا و نوشیدنی', h:'خانه', u:'آموزش', w:'کار',
+  l:'اوقات فراغت', m:'رسانه و ارتباط', k:'خرید و پول', s:'خدمات',
+  g:'سلامت و بهداشت', v:'سفر و حمل‌ونقل', n:'طبیعت و آب‌وهوا',
+  c:'شهر و فرهنگ', a:'صفت و قید پرکاربرد'
+};
+var VCAT_KEYS = Object.keys(VCAT);
+function vocabSet(lv, arr){
+  return arr.map(function(x){ return {de:x[0], pl:x[1]==='*' ? '' : x[1], po:x[1]==='*', fa:x[2], c:x[3], lv:lv}; });
+}
+var VOCAB = [].concat(
+vocabSet('A1', [
+// زمان و اعداد
+['der Montag','die Montage','دوشنبه','t'],
+['der Dienstag','die Dienstage','سه‌شنبه','t'],
+['der Mittwoch','die Mittwoche','چهارشنبه','t'],
+['der Donnerstag','die Donnerstage','پنجشنبه','t'],
+['der Freitag','die Freitage','جمعه','t'],
+['der Samstag','die Samstage','شنبه','t'],
+['der Sonntag','die Sonntage','یکشنبه','t'],
+['das Wochenende','die Wochenenden','آخر هفته','t'],
+['der Tag','die Tage','روز','t'],
+['die Woche','die Wochen','هفته','t'],
+['der Monat','die Monate','ماه','t'],
+['das Jahr','die Jahre','سال','t'],
+['die Stunde','die Stunden','ساعت (مدت زمان)','t'],
+['die Minute','die Minuten','دقیقه','t'],
+['die Uhr','die Uhren','ساعت (وسیله؛ وقت)','t'],
+['der Morgen','die Morgen','صبح','t'],
+['der Vormittag','die Vormittage','پیش از ظهر','t'],
+['der Mittag','die Mittage','ظهر','t'],
+['der Nachmittag','die Nachmittage','بعدازظهر','t'],
+['der Abend','die Abende','عصر، سرِ شب','t'],
+['die Nacht','die Nächte','شب','t'],
+['heute','','امروز','t'],
+['morgen','','فردا','t'],
+['gestern','','دیروز','t'],
+['jetzt','','الان','t'],
+['bald','','به‌زودی','t'],
+['immer','','همیشه','t'],
+['oft','','اغلب','t'],
+['manchmal','','گاهی','t'],
+['nie','','هرگز','t'],
+['früh','','زود','t'],
+['spät','','دیر','t'],
+['der Januar','','ژانویه','t'],
+['der Februar','','فوریه','t'],
+['der März','','مارس','t'],
+['der April','','آوریل','t'],
+['der Mai','','مه','t'],
+['der Juni','','ژوئن','t'],
+['der Juli','','ژوئیه','t'],
+['der August','','اوت','t'],
+['der September','','سپتامبر','t'],
+['der Oktober','','اکتبر','t'],
+['der November','','نوامبر','t'],
+['der Dezember','','دسامبر','t'],
+['eins','','یک','t'],
+['zwei','','دو','t'],
+['drei','','سه','t'],
+['vier','','چهار','t'],
+['fünf','','پنج','t'],
+['sechs','','شش','t'],
+['sieben','','هفت','t'],
+['acht','','هشت','t'],
+['neun','','نُه','t'],
+['zehn','','ده','t'],
+['elf','','یازده','t'],
+['zwölf','','دوازده','t'],
+['zwanzig','','بیست','t'],
+['hundert','','صد','t'],
+['tausend','','هزار','t'],
+['die Zahl','die Zahlen','عدد','t'],
+['das Datum','die Daten','تاریخ (روز و ماه)','t'],
+['halb','','نیم (در گفتن ساعت)','t'],
+['das Viertel','die Viertel','ربع','t'],
+// اطلاعات شخصی
+['der Name','die Namen','نام','i'],
+['der Vorname','die Vornamen','نام کوچک','i'],
+['der Familienname','die Familiennamen','نام خانوادگی','i'],
+['die Adresse','die Adressen','آدرس','i'],
+['die Straße','die Straßen','خیابان','i'],
+['die Hausnummer','die Hausnummern','پلاک خانه','i'],
+['die Postleitzahl','die Postleitzahlen','کد پستی','i'],
+['die Stadt','die Städte','شهر','i'],
+['das Land','die Länder','کشور؛ ایالت؛ بیرون شهر','i'],
+['die Telefonnummer','die Telefonnummern','شماره تلفن','i'],
+['das Handy','die Handys','تلفن همراه','i'],
+['die E-Mail','die E-Mails','ایمیل','i'],
+['das Alter','','سن','i'],
+['der Geburtstag','die Geburtstage','تولد، روز تولد','i'],
+['der Geburtsort','die Geburtsorte','محل تولد','i'],
+['ledig','','مجرد','i'],
+['verheiratet','','متأهل','i'],
+['geschieden','','طلاق‌گرفته','i'],
+['der Mann','die Männer','مرد؛ شوهر','i'],
+['die Frau','die Frauen','زن؛ همسر؛ خانم','i'],
+['der Herr','die Herren','آقا','i'],
+['das Kind','die Kinder','بچه','i'],
+['der Junge','die Jungen','پسربچه','i'],
+['das Mädchen','die Mädchen','دختربچه','i'],
+['die Leute','*','مردم','i'],
+['der Ausweis','die Ausweise','کارت شناسایی','i'],
+['der Pass','die Pässe','گذرنامه','i'],
+['das Formular','die Formulare','فرم','i'],
+['unterschreiben','','امضا کردن','i'],
+['die Sprache','die Sprachen','زبان','i'],
+['Deutsch','','زبان آلمانی','i'],
+['Englisch','','زبان انگلیسی','i'],
+['Persisch','','زبان فارسی','i'],
+// خانواده و روابط
+['die Familie','die Familien','خانواده','r'],
+['die Eltern','*','پدر و مادر، والدین','r'],
+['der Vater','die Väter','پدر','r'],
+['die Mutter','die Mütter','مادر','r'],
+['der Sohn','die Söhne','پسر (فرزند)','r'],
+['die Tochter','die Töchter','دختر (فرزند)','r'],
+['der Bruder','die Brüder','برادر','r'],
+['die Schwester','die Schwestern','خواهر','r'],
+['die Geschwister','*','خواهر و برادرها','r'],
+['der Großvater','die Großväter','پدربزرگ','r'],
+['die Großmutter','die Großmütter','مادربزرگ','r'],
+['der Onkel','die Onkel','عمو، دایی','r'],
+['die Tante','die Tanten','عمه، خاله','r'],
+['der Freund','die Freunde','دوست (مرد)؛ دوست‌پسر','r'],
+['die Freundin','die Freundinnen','دوست (زن)؛ دوست‌دختر','r'],
+['der Nachbar','die Nachbarn','همسایه','r'],
+['der Kollege','die Kollegen','همکار','r'],
+['der Partner','die Partner','شریک زندگی','r'],
+['das Baby','die Babys','نوزاد','r'],
+['die Party','die Partys','مهمانی','r'],
+['das Geschenk','die Geschenke','هدیه','r'],
+['die Einladung','die Einladungen','دعوت؛ دعوت‌نامه','r'],
+['der Gast','die Gäste','مهمان','r'],
+['die Hochzeit','die Hochzeiten','عروسی','r'],
+// بدن و ظاهر
+['der Kopf','die Köpfe','سر','b'],
+['das Gesicht','die Gesichter','صورت','b'],
+['das Auge','die Augen','چشم','b'],
+['das Ohr','die Ohren','گوش','b'],
+['die Nase','die Nasen','بینی','b'],
+['der Mund','die Münder','دهان','b'],
+['der Zahn','die Zähne','دندان','b'],
+['das Haar','die Haare','مو','b'],
+['der Hals','die Hälse','گردن؛ گلو','b'],
+['der Arm','die Arme','بازو','b'],
+['die Hand','die Hände','دست','b'],
+['der Finger','die Finger','انگشت','b'],
+['der Bauch','die Bäuche','شکم','b'],
+['der Rücken','die Rücken','پشت، کمر','b'],
+['das Bein','die Beine','پا (از ران تا مچ)','b'],
+['der Fuß','die Füße','پا (از مچ به پایین)','b'],
+['der Körper','die Körper','بدن','b'],
+['groß','','بزرگ؛ قدبلند','b'],
+['klein','','کوچک؛ قدکوتاه','b'],
+['dick','','چاق؛ کلفت','b'],
+['schlank','','لاغر، خوش‌اندام','b'],
+['schön','','زیبا','b'],
+['hübsch','','خوشگل، بانمک','b'],
+['jung','','جوان','b'],
+['alt','','پیر؛ قدیمی','b'],
+['die Brille','die Brillen','عینک','b'],
+// شخصیت و احساس
+['nett','','مهربان، خوب','f'],
+['freundlich','','خوش‌برخورد','f'],
+['lustig','','بامزه','f'],
+['glücklich','','خوشبخت','f'],
+['froh','','شاد، خوشحال','f'],
+['traurig','','غمگین','f'],
+['müde','','خسته','f'],
+['zufrieden','','راضی','f'],
+['ruhig','','آرام','f'],
+['böse','','عصبانی؛ بدجنس','f'],
+['die Angst','die Ängste','ترس','f'],
+['die Liebe','','عشق','f'],
+['gern','','با میل، با کمال میل','f'],
+['die Lust','','حوصله، میل','f'],
+['interessant','','جالب','f'],
+['langweilig','','خسته‌کننده','f'],
+['toll','','عالی','f'],
+['super','','فوق‌العاده','f'],
+// غذا و نوشیدنی
+['das Essen','die Essen','غذا','e'],
+['das Frühstück','die Frühstücke','صبحانه','e'],
+['das Mittagessen','die Mittagessen','ناهار','e'],
+['das Abendessen','die Abendessen','شام','e'],
+['das Brot','die Brote','نان','e'],
+['das Brötchen','die Brötchen','نان گرد کوچک','e'],
+['die Butter','','کره','e'],
+['der Käse','','پنیر','e'],
+['das Ei','die Eier','تخم‌مرغ','e'],
+['die Wurst','die Würste','سوسیس، کالباس','e'],
+['das Fleisch','','گوشت','e'],
+['das Hähnchen','die Hähnchen','مرغ (غذا)','e'],
+['der Fisch','die Fische','ماهی','e'],
+['der Reis','','برنج','e'],
+['die Nudeln','*','ماکارونی، رشته','e'],
+['die Kartoffel','die Kartoffeln','سیب‌زمینی','e'],
+['das Gemüse','','سبزیجات','e'],
+['das Obst','','میوه','e'],
+['der Apfel','die Äpfel','سیب','e'],
+['die Banane','die Bananen','موز','e'],
+['die Orange','die Orangen','پرتقال','e'],
+['die Tomate','die Tomaten','گوجه‌فرنگی','e'],
+['der Salat','die Salate','سالاد؛ کاهو','e'],
+['die Suppe','die Suppen','سوپ','e'],
+['der Kuchen','die Kuchen','کیک','e'],
+['das Salz','','نمک','e'],
+['der Zucker','','شکر','e'],
+['das Wasser','','آب','e'],
+['der Kaffee','','قهوه','e'],
+['der Tee','die Tees','چای','e'],
+['die Milch','','شیر','e'],
+['der Saft','die Säfte','آبمیوه','e'],
+['das Bier','die Biere','آبجو','e'],
+['der Wein','die Weine','شراب','e'],
+['das Glas','die Gläser','لیوان؛ شیشه','e'],
+['die Tasse','die Tassen','فنجان','e'],
+['die Flasche','die Flaschen','بطری','e'],
+['der Teller','die Teller','بشقاب','e'],
+['das Messer','die Messer','چاقو','e'],
+['die Gabel','die Gabeln','چنگال','e'],
+['der Löffel','die Löffel','قاشق','e'],
+['das Restaurant','die Restaurants','رستوران','e'],
+['das Café','die Cafés','کافه','e'],
+['die Speisekarte','die Speisekarten','منوی غذا','e'],
+['die Rechnung','die Rechnungen','صورت‌حساب','e'],
+['lecker','','خوشمزه','e'],
+['der Hunger','','گرسنگی','e'],
+['der Durst','','تشنگی','e'],
+['süß','','شیرین','e'],
+['frisch','','تازه','e'],
+// خانه
+['das Haus','die Häuser','خانه، ساختمان','h'],
+['die Wohnung','die Wohnungen','آپارتمان','h'],
+['das Zimmer','die Zimmer','اتاق','h'],
+['die Küche','die Küchen','آشپزخانه','h'],
+['das Bad','die Bäder','حمام','h'],
+['das Schlafzimmer','die Schlafzimmer','اتاق خواب','h'],
+['das Wohnzimmer','die Wohnzimmer','اتاق نشیمن','h'],
+['der Balkon','die Balkone','بالکن','h'],
+['der Garten','die Gärten','باغچه، باغ','h'],
+['die Tür','die Türen','در','h'],
+['das Fenster','die Fenster','پنجره','h'],
+['der Tisch','die Tische','میز','h'],
+['der Stuhl','die Stühle','صندلی','h'],
+['das Bett','die Betten','تخت','h'],
+['das Sofa','die Sofas','کاناپه','h'],
+['der Schrank','die Schränke','کمد','h'],
+['die Lampe','die Lampen','چراغ','h'],
+['der Kühlschrank','die Kühlschränke','یخچال','h'],
+['der Herd','die Herde','اجاق گاز','h'],
+['die Miete','die Mieten','اجاره‌بها','h'],
+['der Schlüssel','die Schlüssel','کلید','h'],
+['das Stockwerk','die Stockwerke','طبقه','h'],
+['der Aufzug','die Aufzüge','آسانسور','h'],
+['die Treppe','die Treppen','پله‌ها','h'],
+['die Heizung','die Heizungen','شوفاژ، گرمایش','h'],
+['hell','','روشن','h'],
+['dunkel','','تاریک','h'],
+['gemütlich','','دنج، راحت','h'],
+// آموزش
+['die Schule','die Schulen','مدرسه','u'],
+['der Kurs','die Kurse','دوره آموزشی، کلاس','u'],
+['der Lehrer','die Lehrer','معلم (مرد)','u'],
+['die Lehrerin','die Lehrerinnen','معلم (زن)','u'],
+['der Student','die Studenten','دانشجو (مرد)','u'],
+['die Studentin','die Studentinnen','دانشجو (زن)','u'],
+['die Universität','die Universitäten','دانشگاه','u'],
+['die Klasse','die Klassen','کلاس (گروه دانش‌آموزان)','u'],
+['die Prüfung','die Prüfungen','امتحان','u'],
+['die Frage','die Fragen','سؤال','u'],
+['die Antwort','die Antworten','جواب','u'],
+['das Buch','die Bücher','کتاب','u'],
+['das Heft','die Hefte','دفتر','u'],
+['der Kugelschreiber','die Kugelschreiber','خودکار','u'],
+['der Bleistift','die Bleistifte','مداد','u'],
+['das Papier','die Papiere','کاغذ','u'],
+['das Wort','die Wörter','کلمه','u'],
+['der Satz','die Sätze','جمله','u'],
+['der Text','die Texte','متن','u'],
+['das Beispiel','die Beispiele','مثال','u'],
+['die Seite','die Seiten','صفحه','u'],
+['die Hausaufgabe','die Hausaufgaben','تکلیف خانه','u'],
+['der Fehler','die Fehler','اشتباه','u'],
+['richtig','','درست','u'],
+['falsch','','غلط','u'],
+// کار
+['die Arbeit','die Arbeiten','کار','w'],
+['der Beruf','die Berufe','حرفه، شغل','w'],
+['der Job','die Jobs','کار (معمولاً پاره‌وقت)','w'],
+['die Firma','die Firmen','شرکت','w'],
+['das Büro','die Büros','دفتر کار','w'],
+['der Chef','die Chefs','رئیس','w'],
+['der Mitarbeiter','die Mitarbeiter','کارمند','w'],
+['die Stelle','die Stellen','موقعیت شغلی؛ جا','w'],
+['der Arzt','die Ärzte','پزشک (مرد)','w'],
+['die Ärztin','die Ärztinnen','پزشک (زن)','w'],
+['der Ingenieur','die Ingenieure','مهندس','w'],
+['der Verkäufer','die Verkäufer','فروشنده','w'],
+['der Kellner','die Kellner','گارسون','w'],
+['der Termin','die Termine','وقت ملاقات، قرار','w'],
+['die Pause','die Pausen','استراحت، زنگ تفریح','w'],
+['der Urlaub','die Urlaube','مرخصی، تعطیلات','w'],
+['der Computer','die Computer','کامپیوتر','w'],
+// اوقات فراغت
+['die Freizeit','','اوقات فراغت','l'],
+['das Hobby','die Hobbys','سرگرمی','l'],
+['der Sport','','ورزش','l'],
+['der Fußball','die Fußbälle','فوتبال؛ توپ فوتبال','l'],
+['das Kino','die Kinos','سینما','l'],
+['der Film','die Filme','فیلم','l'],
+['die Musik','','موسیقی','l'],
+['das Lied','die Lieder','ترانه، آهنگ','l'],
+['das Konzert','die Konzerte','کنسرت','l'],
+['das Spiel','die Spiele','بازی','l'],
+['das Fahrrad','die Fahrräder','دوچرخه','l'],
+['das Foto','die Fotos','عکس','l'],
+['der Ausflug','die Ausflüge','گردش یک‌روزه','l'],
+['der Spaß','','تفریح، خوش‌گذرانی','l'],
+['das Museum','die Museen','موزه','l'],
+['das Theater','die Theater','تئاتر','l'],
+['das Schwimmbad','die Schwimmbäder','استخر','l'],
+['der Verein','die Vereine','باشگاه، انجمن','l'],
+// رسانه و ارتباط
+['das Telefon','die Telefone','تلفن','m'],
+['die Nachricht','die Nachrichten','پیام؛ خبر','m'],
+['der Brief','die Briefe','نامه','m'],
+['die Postkarte','die Postkarten','کارت پستال','m'],
+['die Briefmarke','die Briefmarken','تمبر','m'],
+['das Paket','die Pakete','بسته پستی','m'],
+['die Zeitung','die Zeitungen','روزنامه','m'],
+['die Zeitschrift','die Zeitschriften','مجله','m'],
+['das Internet','','اینترنت','m'],
+['der Fernseher','die Fernseher','تلویزیون (دستگاه)','m'],
+['das Radio','die Radios','رادیو','m'],
+// خرید و پول
+['das Geld','','پول','k'],
+['der Euro','die Euro','یورو','k'],
+['der Cent','die Cent','سنت','k'],
+['der Preis','die Preise','قیمت','k'],
+['teuer','','گران','k'],
+['billig','','ارزان','k'],
+['der Supermarkt','die Supermärkte','سوپرمارکت','k'],
+['das Geschäft','die Geschäfte','مغازه؛ تجارت','k'],
+['der Laden','die Läden','مغازه کوچک، دکان','k'],
+['der Markt','die Märkte','بازار','k'],
+['die Kasse','die Kassen','صندوق پرداخت','k'],
+['die Karte','die Karten','کارت؛ نقشه','k'],
+['das Angebot','die Angebote','پیشنهاد ویژه، حراج','k'],
+['die Kleidung','','لباس، پوشاک','k'],
+['das Hemd','die Hemden','پیراهن مردانه','k'],
+['die Hose','die Hosen','شلوار','k'],
+['das Kleid','die Kleider','پیراهن زنانه','k'],
+['der Rock','die Röcke','دامن','k'],
+['die Jacke','die Jacken','کاپشن، ژاکت','k'],
+['der Mantel','die Mäntel','پالتو','k'],
+['der Schuh','die Schuhe','کفش','k'],
+['die Tasche','die Taschen','کیف؛ جیب','k'],
+['das Kilo','die Kilo','کیلو','k'],
+['das Stück','die Stücke','تکه، عدد','k'],
+['die Größe','die Größen','اندازه، سایز','k'],
+['die Farbe','die Farben','رنگ','k'],
+['rot','','قرمز','k'],
+['blau','','آبی','k'],
+['grün','','سبز','k'],
+['gelb','','زرد','k'],
+['schwarz','','سیاه','k'],
+['weiß','','سفید','k'],
+['braun','','قهوه‌ای','k'],
+['grau','','خاکستری','k'],
+// خدمات
+['die Bank','die Banken','بانک','s'],
+['das Konto','die Konten','حساب بانکی','s'],
+['die Post','','اداره پست','s'],
+['die Polizei','','پلیس','s'],
+['die Feuerwehr','','آتش‌نشانی','s'],
+['der Notruf','die Notrufe','تماس اضطراری','s'],
+['das Krankenhaus','die Krankenhäuser','بیمارستان','s'],
+['die Apotheke','die Apotheken','داروخانه','s'],
+['das Amt','die Ämter','اداره دولتی','s'],
+['die Information','die Informationen','اطلاعات','s'],
+['der Automat','die Automaten','دستگاه خودکار','s'],
+// سلامت و بهداشت
+['die Praxis','die Praxen','مطب','g'],
+['krank','','بیمار','g'],
+['gesund','','سالم','g'],
+['das Fieber','','تب','g'],
+['der Schmerz','die Schmerzen','درد','g'],
+['die Kopfschmerzen','*','سردرد','g'],
+['die Erkältung','die Erkältungen','سرماخوردگی','g'],
+['das Medikament','die Medikamente','دارو','g'],
+['die Tablette','die Tabletten','قرص','g'],
+['die Seife','die Seifen','صابون','g'],
+['das Handtuch','die Handtücher','حوله','g'],
+['die Zahnbürste','die Zahnbürsten','مسواک','g'],
+['die Dusche','die Duschen','دوش حمام','g'],
+['die Toilette','die Toiletten','دستشویی، توالت','g'],
+// سفر و حمل‌ونقل
+['der Bahnhof','die Bahnhöfe','ایستگاه قطار','v'],
+['der Zug','die Züge','قطار','v'],
+['der Bus','die Busse','اتوبوس','v'],
+['die U-Bahn','die U-Bahnen','مترو','v'],
+['die S-Bahn','die S-Bahnen','قطار حومه شهری','v'],
+['die Straßenbahn','die Straßenbahnen','تراموا','v'],
+['das Auto','die Autos','ماشین','v'],
+['das Taxi','die Taxis','تاکسی','v'],
+['das Flugzeug','die Flugzeuge','هواپیما','v'],
+['der Flughafen','die Flughäfen','فرودگاه','v'],
+['die Haltestelle','die Haltestellen','ایستگاه (اتوبوس، تراموا)','v'],
+['die Fahrkarte','die Fahrkarten','بلیت (قطار، اتوبوس)','v'],
+['das Gleis','die Gleise','سکوی قطار، ریل','v'],
+['die Abfahrt','die Abfahrten','حرکت (وسیله نقلیه)','v'],
+['die Ankunft','die Ankünfte','رسیدن، ورود','v'],
+['der Koffer','die Koffer','چمدان','v'],
+['das Hotel','die Hotels','هتل','v'],
+['die Reise','die Reisen','سفر','v'],
+['der Weg','die Wege','راه','v'],
+['der Platz','die Plätze','میدان؛ جا','v'],
+['die Ecke','die Ecken','گوشه، نبش','v'],
+['die Ampel','die Ampeln','چراغ راهنمایی','v'],
+['links','','چپ','v'],
+['rechts','','راست','v'],
+['geradeaus','','مستقیم','v'],
+['hier','','اینجا','v'],
+['dort','','آنجا','v'],
+['nah','','نزدیک','v'],
+['weit','','دور','v'],
+// طبیعت و آب‌وهوا
+['das Wetter','','آب‌وهوا','n'],
+['die Sonne','','خورشید','n'],
+['der Regen','','باران','n'],
+['der Schnee','','برف','n'],
+['der Wind','die Winde','باد','n'],
+['der Himmel','','آسمان','n'],
+['warm','','گرم','n'],
+['kalt','','سرد','n'],
+['heiß','','داغ، خیلی گرم','n'],
+['der Frühling','','بهار','n'],
+['der Sommer','','تابستان','n'],
+['der Herbst','','پاییز','n'],
+['der Winter','','زمستان','n'],
+['der Baum','die Bäume','درخت','n'],
+['die Blume','die Blumen','گل','n'],
+['das Tier','die Tiere','حیوان','n'],
+['der Hund','die Hunde','سگ','n'],
+['die Katze','die Katzen','گربه','n'],
+['der Berg','die Berge','کوه','n'],
+['das Meer','die Meere','دریا','n'],
+['der See','die Seen','دریاچه','n'],
+['der Park','die Parks','پارک','n'],
+// شهر و فرهنگ
+['das Zentrum','die Zentren','مرکز شهر','c'],
+['das Rathaus','die Rathäuser','شهرداری','c'],
+['die Kirche','die Kirchen','کلیسا','c'],
+['die Brücke','die Brücken','پل','c'],
+['das Dorf','die Dörfer','روستا','c'],
+['die Welt','','دنیا','c'],
+['das Fest','die Feste','جشن','c'],
+['die Kultur','die Kulturen','فرهنگ','c'],
+// صفت و قید پرکاربرد
+['gut','','خوب','a'],
+['schlecht','','بد','a'],
+['neu','','نو، جدید','a'],
+['viel','','زیاد','a'],
+['wenig','','کم','a'],
+['sehr','','خیلی','a'],
+['auch','','هم، همچنین','a'],
+['nur','','فقط','a'],
+['noch','','هنوز؛ باز هم','a'],
+['schon','','قبلاً، دیگر','a'],
+['wieder','','دوباره','a'],
+['zusammen','','با هم','a'],
+['allein','','تنها','a'],
+['schnell','','سریع','a'],
+['langsam','','آهسته','a'],
+['leicht','','آسان؛ سبک','a'],
+['schwer','','سخت؛ سنگین','a'],
+['wichtig','','مهم','a'],
+['frei','','آزاد؛ خالی','a'],
+['kaputt','','خراب','a'],
+['fertig','','آماده؛ تمام‌شده','a'],
+['genug','','کافی','a'],
+['vielleicht','','شاید','a'],
+['natürlich','','البته؛ طبیعی','a'],
+['wirklich','','واقعاً','a'],
+['ganz','','کاملاً؛ کل','a'],
+['gleich','','همین الان؛ یکسان','a'],
+['später','','بعداً','a'],
+['zuerst','','اول، ابتدا','a'],
+['dann','','بعد، سپس','a'],
+['und','','و','a'],
+['aber','','اما','a'],
+['oder','','یا','a'],
+['offen','','باز','a'],
+['geschlossen','','بسته','a'],
+['laut','','بلند (صدا)','a'],
+['leise','','آهسته (صدا)','a']
+])
+);
+
+/* ============================================================
+   GRAMMAR: short lessons in Farsi + practice
+   [[...]] marks German text inside Farsi.
+   Exercise: [German with ___ blanks, hint, Farsi meaning, answer or [answers]]
+   ============================================================ */
+var GRAMMAR = [
+/* ---------------- A1 ---------------- */
+{id:'a1-01', lv:'A1', t:'ضمایر شخصی و فعل [[sein]]', s:'[[sein]]', de:'Personalpronomen und sein',
+ p:[
+  'در آلمانی ضمیر فاعلی تقریباً همیشه گفته می‌شود و فعل باید با فاعل جور باشد.',
+  '[[du]] برای دوستان، خانواده و بچه‌هاست. [[Sie]] (همیشه با S بزرگ) شکل رسمی «شما» است؛ هم برای یک نفر و هم برای چند نفر.',
+  '[[sie]] با s کوچک دو معنی دارد: «او (مؤنث)» و «آن‌ها». از روی فعل می‌فهمیم کدام است: [[sie ist]] یعنی «او هست» و [[sie sind]] یعنی «آن‌ها هستند».',
+  'فعل [[sein]] (بودن) کاملاً بی‌قاعده است و باید آن را حفظ کرد.'
+ ],
+ tb:{h:['ضمیر','معنی','[[sein]]'], r:[
+  ['[[ich]]','من','[[bin]]'],
+  ['[[du]]','تو','[[bist]]'],
+  ['[[er / sie / es]]','او (مذکر / مؤنث / خنثی)','[[ist]]'],
+  ['[[wir]]','ما','[[sind]]'],
+  ['[[ihr]]','شما (جمع، خودمانی)','[[seid]]'],
+  ['[[sie / Sie]]','آن‌ها / شما (رسمی)','[[sind]]']]},
+ eg:[['Ich bin müde.','من خسته‌ام.'],['Bist du Student?','دانشجو هستی؟'],['Wir sind aus dem Iran.','ما اهل ایران هستیم.'],['Sind Sie Frau Müller?','شما خانم مولر هستید؟']],
+ ex:[
+  ['Ich ___ müde.','sein','من خسته‌ام.','bin'],
+  ['Du ___ sehr nett.','sein','تو خیلی مهربانی.','bist'],
+  ['Er ___ Lehrer.','sein','او معلم است.','ist'],
+  ['Wir ___ im Kurs.','sein','ما سر کلاس هستیم.','sind'],
+  ['Ihr ___ zu spät.','sein','شما (جمع) دیر کرده‌اید.','seid'],
+  ['___ Sie Herr Weber?','sein','شما آقای وبر هستید؟','Sind'],
+  ['Das Wetter ___ schön.','sein','هوا خوب است.','ist'],
+  ['Anna und Tom ___ Freunde.','sein','آنا و تام با هم دوست‌اند.','sind'],
+  ['___ bin aus Teheran.','ضمیر: من','من اهل تهران هستم.','Ich'],
+  ['Wo ___ du?','sein','کجایی؟','bist'],
+  ['Das ___ mein Bruder.','sein','این برادر من است.','ist'],
+  ['___ seid sehr freundlich.','ضمیر: شما (جمع)','شما (جمع) خیلی خوش‌برخوردید.','Ihr']
+ ]},
+
+{id:'a1-02', lv:'A1', t:'صرف فعل‌های باقاعده در زمان حال', s:'زمان حال', de:'Präsens: regelmäßige Verben',
+ p:[
+  'مصدر بیشتر فعل‌های آلمانی به [[-en]] ختم می‌شود، مثل [[wohnen]]، [[lernen]] و [[spielen]]. برای صرف، [[-en]] را برمی‌داریم تا ریشه بماند ([[wohn-]]) و پسوند مناسب را اضافه می‌کنیم.',
+  'اگر ریشه به [[t]] یا [[d]] ختم شود، برای راحتی تلفظ یک [[e]] اضافه می‌شود: [[du arbeitest]]، [[er findet]].',
+  'اگر ریشه به [[s]]، [[ß]] یا [[z]] ختم شود، برای [[du]] فقط [[-t]] می‌آید: [[du tanzt]]، [[du heißt]].',
+  'شکل [[wir]] و [[sie/Sie]] همیشه مثل مصدر است.'
+ ],
+ tb:{h:['ضمیر','پسوند','[[wohnen]]','[[arbeiten]]'], r:[
+  ['[[ich]]','[[-e]]','[[wohne]]','[[arbeite]]'],
+  ['[[du]]','[[-st]]','[[wohnst]]','[[arbeitest]]'],
+  ['[[er/sie/es]]','[[-t]]','[[wohnt]]','[[arbeitet]]'],
+  ['[[wir]]','[[-en]]','[[wohnen]]','[[arbeiten]]'],
+  ['[[ihr]]','[[-t]]','[[wohnt]]','[[arbeitet]]'],
+  ['[[sie/Sie]]','[[-en]]','[[wohnen]]','[[arbeiten]]']]},
+ eg:[['Ich wohne in Hamburg.','من در هامبورگ زندگی می‌کنم.'],['Was machst du?','چه کار می‌کنی؟'],['Sie arbeitet in einer Bank.','او در یک بانک کار می‌کند.'],['Wir lernen Deutsch.','ما آلمانی یاد می‌گیریم.']],
+ ex:[
+  ['Ich ___ in Köln.','wohnen','من در کلن زندگی می‌کنم.','wohne'],
+  ['Du ___ Deutsch.','lernen','تو آلمانی یاد می‌گیری.','lernst'],
+  ['Er ___ Fußball.','spielen','او فوتبال بازی می‌کند.','spielt'],
+  ['Wir ___ Musik.','hören','ما موسیقی گوش می‌دهیم.','hören'],
+  ['Ihr ___ viel.','arbeiten','شما (جمع) زیاد کار می‌کنید.','arbeitet'],
+  ['Sie ___ in einer Bank.','arbeiten · او (مؤنث)','او در یک بانک کار می‌کند.','arbeitet'],
+  ['Was ___ du?','machen','چه کار می‌کنی؟','machst'],
+  ['Wie ___ du?','heißen','اسمت چیست؟','heißt'],
+  ['Du ___ sehr gut.','tanzen','تو خیلی خوب می‌رقصی.','tanzt'],
+  ['Er ___ den Schlüssel nicht.','finden','او کلید را پیدا نمی‌کند.','findet'],
+  ['Wann ___ der Kurs?','beginnen','کلاس کی شروع می‌شود؟','beginnt'],
+  ['Ihr ___ Kaffee.','trinken','شما (جمع) قهوه می‌نوشید.','trinkt']
+ ]},
+
+{id:'a1-03', lv:'A1', t:'فعل [[haben]] و فعل‌هایی با تغییر حرف صدادار', s:'[[haben]]', de:'haben und Verben mit Vokalwechsel',
+ p:[
+  'فعل [[haben]] (داشتن) در [[du]] و [[er/sie/es]] بی‌قاعده است: [[du hast]]، [[er hat]].',
+  'بعضی فعل‌ها فقط در [[du]] و [[er/sie/es]] حرف صدادار ریشه را عوض می‌کنند و بقیه ضمیرها عادی صرف می‌شوند:',
+  '[[e → i]]: [[sprechen → du sprichst]]، [[essen → er isst]]، [[geben → er gibt]]، [[nehmen → er nimmt]]',
+  '[[e → ie]]: [[sehen → du siehst]]، [[lesen → er liest]]',
+  '[[a → ä]] و [[au → äu]]: [[fahren → du fährst]]، [[schlafen → er schläft]]، [[laufen → er läuft]]'
+ ],
+ tb:{h:['ضمیر','[[haben]]','[[sprechen]]','[[fahren]]'], r:[
+  ['[[ich]]','[[habe]]','[[spreche]]','[[fahre]]'],
+  ['[[du]]','[[hast]]','[[sprichst]]','[[fährst]]'],
+  ['[[er/sie/es]]','[[hat]]','[[spricht]]','[[fährt]]'],
+  ['[[wir]]','[[haben]]','[[sprechen]]','[[fahren]]'],
+  ['[[ihr]]','[[habt]]','[[sprecht]]','[[fahrt]]'],
+  ['[[sie/Sie]]','[[haben]]','[[sprechen]]','[[fahren]]']]},
+ eg:[['Ich habe eine Schwester.','من یک خواهر دارم.'],['Hast du Zeit?','وقت داری؟'],['Er spricht gut Deutsch.','او خوب آلمانی صحبت می‌کند.'],['Fährst du mit dem Bus?','با اتوبوس می‌روی؟']],
+ ex:[
+  ['Ich ___ zwei Kinder.','haben','من دو بچه دارم.','habe'],
+  ['___ du Hunger?','haben','گرسنه‌ای؟','Hast'],
+  ['Sie ___ einen Hund.','haben · او (مؤنث)','او یک سگ دارد.','hat'],
+  ['Wir ___ heute keine Zeit.','haben','ما امروز وقت نداریم.','haben'],
+  ['Du ___ sehr schnell.','sprechen','تو خیلی تند صحبت می‌کنی.','sprichst'],
+  ['Er ___ gern Pizza.','essen','او پیتزا دوست دارد.','isst'],
+  ['___ du den Bus?','sehen','اتوبوس را می‌بینی؟','Siehst'],
+  ['Sie ___ ein Buch.','lesen · او (مؤنث)','او یک کتاب می‌خواند.','liest'],
+  ['Er ___ nach Berlin.','fahren','او به برلین می‌رود.','fährt'],
+  ['Das Baby ___ viel.','schlafen','نوزاد زیاد می‌خوابد.','schläft'],
+  ['Ihr ___ gut Deutsch.','sprechen','شما (جمع) خوب آلمانی صحبت می‌کنید.','sprecht'],
+  ['Du ___ mir das Buch.','geben','تو کتاب را به من می‌دهی.','gibst']
+ ]},
+
+{id:'a1-04', lv:'A1', t:'حرف تعریف و جنس اسم', s:'[[der / die / das]]', de:'Artikel: der, die, das',
+ p:[
+  'هر اسم آلمانی یک جنس دستوری دارد: مذکر ([[der]])، مؤنث ([[die]]) یا خنثی ([[das]]). جنس دستوری همیشه با معنی جور نیست؛ مثلاً [[das Mädchen]] (دختربچه) خنثی است.',
+  'پس هر اسم را همیشه همراه حرف تعریفش حفظ کنید. در بخش واژگان این اپ رنگ‌ها کمک می‌کنند: [[der]] آبی، [[die]] قرمز و [[das]] سبز.',
+  'حرف تعریف معین ([[der/die/das]]) برای چیزی مشخص است. حرف تعریف نامعین ([[ein/eine]]) یعنی «یک».',
+  'در جمع، حرف تعریف معین برای همه جنس‌ها [[die]] است و حرف تعریف نامعین وجود ندارد.',
+  'چند نشانه کمکی: اسم‌هایی که به [[-ung]]، [[-heit]] یا [[-keit]] ختم می‌شوند مؤنث‌اند ([[die Wohnung]])؛ اسم‌هایی که به [[-chen]] یا [[-lein]] ختم می‌شوند خنثی‌اند ([[das Brötchen]]).'
+ ],
+ tb:{h:['جنس','معین','نامعین','مثال'], r:[
+  ['مذکر','[[der]]','[[ein]]','[[der Tisch / ein Tisch]]'],
+  ['مؤنث','[[die]]','[[eine]]','[[die Lampe / eine Lampe]]'],
+  ['خنثی','[[das]]','[[ein]]','[[das Buch / ein Buch]]'],
+  ['جمع','[[die]]','ندارد','[[die Bücher / Bücher]]']]},
+ eg:[['Das ist ein Tisch. Der Tisch ist neu.','این یک میز است. میز نو است.'],['Das ist eine Lampe. Die Lampe ist schön.','این یک چراغ است. چراغ زیباست.'],['Das ist ein Buch. Das Buch ist interessant.','این یک کتاب است. کتاب جالب است.']],
+ ex:[
+  ['___ Tisch ist groß.','der / die / das','میز بزرگ است.','Der'],
+  ['___ Lampe ist neu.','der / die / das','چراغ نو است.','Die'],
+  ['___ Buch ist interessant.','der / die / das','کتاب جالب است.','Das'],
+  ['___ Mädchen spielt im Garten.','der / die / das','دختربچه در باغچه بازی می‌کند.','Das'],
+  ['___ Wohnung ist teuer.','der / die / das','آپارتمان گران است.','Die'],
+  ['___ Brötchen ist frisch.','der / die / das','نان تازه است.','Das'],
+  ['Das ist ___ Stuhl.','ein / eine','این یک صندلی است.','ein'],
+  ['Das ist ___ Tasse.','ein / eine','این یک فنجان است.','eine'],
+  ['Das ist ___ Auto.','ein / eine','این یک ماشین است.','ein'],
+  ['___ Kinder spielen.','der / die / das','بچه‌ها بازی می‌کنند.','Die'],
+  ['___ Zeitung liegt auf dem Tisch.','der / die / das','روزنامه روی میز است.','Die'],
+  ['___ Kaffee ist heiß.','der / die / das','قهوه داغ است.','Der']
+ ]},
+
+{id:'a1-05', lv:'A1', t:'جمع اسم‌ها', s:'جمع', de:'Pluralbildung',
+ p:[
+  'جمع در آلمانی چند الگوی اصلی دارد و بهترین راه این است که جمع هر اسم را همراه خودش حفظ کنید. در بخش واژگان، شکل جمع هر اسم نشان داده می‌شود.',
+  'اسم‌های مؤنث بیشتر با [[-(e)n]] جمع بسته می‌شوند. کلمه‌های خارجی اغلب [[-s]] می‌گیرند. اسم‌های مذکر و خنثی که به [[-er]]، [[-el]] یا [[-en]] ختم می‌شوند معمولاً پسوند جمع نمی‌گیرند.',
+  'علامت [[¨]] یعنی حرف صدادار [[a]]، [[o]] یا [[u]] به [[ä]]، [[ö]] یا [[ü]] تبدیل می‌شود.',
+  'حرف تعریف جمع همیشه [[die]] است.'
+ ],
+ tb:{h:['الگو','مفرد','جمع'], r:[
+  ['[[-e]]','[[der Tag]]','[[die Tage]]'],
+  ['[[¨-e]]','[[der Stuhl]]','[[die Stühle]]'],
+  ['[[-er / ¨-er]]','[[das Kind / das Buch]]','[[die Kinder / die Bücher]]'],
+  ['[[-(e)n]]','[[die Lampe / die Frau]]','[[die Lampen / die Frauen]]'],
+  ['[[-s]]','[[das Auto]]','[[die Autos]]'],
+  ['بدون پسوند / [[¨]]','[[der Lehrer / die Mutter]]','[[die Lehrer / die Mütter]]']]},
+ eg:[['Ich habe zwei Kinder.','من دو بچه دارم.'],['Die Stühle sind neu.','صندلی‌ها نو هستند.'],['Wo sind die Fotos?','عکس‌ها کجا هستند؟']],
+ ex:[
+  ['der Tisch → die ___','جمع','میز، میزها','Tische'],
+  ['die Lampe → die ___','جمع','چراغ، چراغ‌ها','Lampen'],
+  ['das Kind → die ___','جمع','بچه، بچه‌ها','Kinder'],
+  ['das Auto → die ___','جمع','ماشین، ماشین‌ها','Autos'],
+  ['der Stuhl → die ___','جمع','صندلی، صندلی‌ها','Stühle'],
+  ['das Buch → die ___','جمع','کتاب، کتاب‌ها','Bücher'],
+  ['die Frau → die ___','جمع','زن، زن‌ها','Frauen'],
+  ['der Lehrer → die ___','جمع','معلم، معلم‌ها','Lehrer'],
+  ['die Mutter → die ___','جمع','مادر، مادرها','Mütter'],
+  ['das Foto → die ___','جمع','عکس، عکس‌ها','Fotos'],
+  ['der Apfel → die ___','جمع','سیب، سیب‌ها','Äpfel'],
+  ['die Zeitung → die ___','جمع','روزنامه، روزنامه‌ها','Zeitungen']
+ ]},
+
+{id:'a1-06', lv:'A1', t:'حالت مفعولی ([[Akkusativ]])', s:'[[Akkusativ]]', de:'Der Akkusativ',
+ p:[
+  'فاعل جمله در حالت [[Nominativ]] است و مفعول مستقیم (چیزی که فعل مستقیماً روی آن انجام می‌شود) در حالت [[Akkusativ]].',
+  'خبر خوب: در [[Akkusativ]] فقط حرف تعریف مذکر عوض می‌شود: [[der → den]] و [[ein → einen]]. مؤنث، خنثی و جمع تغییری نمی‌کنند.',
+  'فعل‌هایی مثل [[haben]]، [[brauchen]]، [[kaufen]]، [[sehen]]، [[suchen]]، [[möchten]] و عبارت [[es gibt]] (وجود دارد) مفعول [[Akkusativ]] می‌گیرند.'
+ ],
+ tb:{h:['حالت','مذکر','مؤنث','خنثی','جمع'], r:[
+  ['[[Nominativ]]','[[der / ein]]','[[die / eine]]','[[das / ein]]','[[die]]'],
+  ['[[Akkusativ]]','[[den / einen]]','[[die / eine]]','[[das / ein]]','[[die]]']]},
+ eg:[['Der Mann kauft den Tisch.','مرد میز را می‌خرد.'],['Ich habe einen Bruder.','من یک برادر دارم.'],['Wir brauchen eine Wohnung.','ما یک آپارتمان لازم داریم.'],['Hier gibt es einen Park.','اینجا یک پارک هست.']],
+ ex:[
+  ['Ich kaufe ___ Tisch.','der','من میز را می‌خرم.','den'],
+  ['Hast du ___ Bruder?','ein','برادر داری؟','einen'],
+  ['Wir brauchen ___ Lampe.','eine','ما یک چراغ لازم داریم.','eine'],
+  ['Sie sieht ___ Auto.','das','او ماشین را می‌بیند.','das'],
+  ['Ich suche ___ Schlüssel.','der','من دنبال کلید می‌گردم.','den'],
+  ['Er möchte ___ Kaffee.','ein','او یک قهوه می‌خواهد.','einen'],
+  ['Hier gibt es ___ Supermarkt.','ein','اینجا یک سوپرمارکت هست.','einen'],
+  ['Ich lese ___ Zeitung.','die','من روزنامه را می‌خوانم.','die'],
+  ['Wir haben ___ Hund.','ein','ما یک سگ داریم.','einen'],
+  ['Kennst du ___ Mann?','der','آن مرد را می‌شناسی؟','den'],
+  ['Ich esse ___ Apfel.','ein','من یک سیب می‌خورم.','einen'],
+  ['Sie kauft ___ Brötchen.','die · جمع','او نان‌ها را می‌خرد.','die']
+ ]},
+
+{id:'a1-07', lv:'A1', t:'منفی کردن با [[nicht]] و [[kein]]', s:'[[nicht / kein]]', de:'Negation: nicht und kein',
+ p:[
+  '[[kein]] اسم را منفی می‌کند و جای [[ein]] یا اسمِ بدون حرف تعریف می‌نشیند: [[Ich habe ein Auto.]] ← [[Ich habe kein Auto.]]',
+  '[[kein]] مثل [[ein]] صرف می‌شود: [[kein]]، [[keine]]، [[keinen]] (مذکر در [[Akkusativ]]) و در جمع [[keine]].',
+  '[[nicht]] فعل، صفت، قید یا اسمی را که حرف تعریف معین یا صفت ملکی دارد منفی می‌کند: [[Ich arbeite nicht.]]، [[Das ist nicht teuer.]]، [[Das ist nicht mein Schlüssel.]]',
+  '[[nicht]] معمولاً آخر جمله می‌آید، یا درست قبل از کلمه‌ای که منفی می‌شود.'
+ ],
+ tb:{h:['حالت','مذکر','مؤنث','خنثی','جمع'], r:[
+  ['[[Nominativ]]','[[kein]]','[[keine]]','[[kein]]','[[keine]]'],
+  ['[[Akkusativ]]','[[keinen]]','[[keine]]','[[kein]]','[[keine]]']]},
+ eg:[['Ich habe keine Zeit.','وقت ندارم.'],['Das ist kein Problem.','این مشکلی نیست.'],['Er kommt heute nicht.','او امروز نمی‌آید.']],
+ ex:[
+  ['Ich habe ___ Auto.','kein / nicht','من ماشین ندارم.','kein'],
+  ['Wir haben ___ Zeit.','kein / nicht','ما وقت نداریم.','keine'],
+  ['Er hat ___ Bruder.','kein / nicht','او برادر ندارد.','keinen'],
+  ['Das ist ___ Problem.','kein / nicht','این مشکلی نیست.','kein'],
+  ['Ich arbeite heute ___.','kein / nicht','من امروز کار نمی‌کنم.','nicht'],
+  ['Das Hotel ist ___ teuer.','kein / nicht','هتل گران نیست.','nicht'],
+  ['Sie trinkt ___ Kaffee.','kein / nicht','او قهوه نمی‌نوشد.','keinen'],
+  ['Ich verstehe das ___.','kein / nicht','من این را نمی‌فهمم.','nicht'],
+  ['Hier gibt es ___ Supermarkt.','kein / nicht','اینجا سوپرمارکت نیست.','keinen'],
+  ['Er kommt ___ aus Berlin.','kein / nicht','او اهل برلین نیست.','nicht'],
+  ['Ich habe ___ Kinder.','kein / nicht','من بچه ندارم.','keine'],
+  ['Das ist ___ mein Schlüssel.','kein / nicht','این کلید من نیست.','nicht']
+ ]},
+
+{id:'a1-08', lv:'A1', t:'جای فعل و جمله‌های پرسشی', s:'ترتیب جمله', de:'Satzbau und Fragen',
+ p:[
+  'در جمله خبری، فعل صرف‌شده همیشه در جایگاه دوم است. اگر جمله با چیزی غیر از فاعل شروع شود (مثلاً قید زمان)، فاعل بعد از فعل می‌آید: [[Ich lerne heute Deutsch.]] / [[Heute lerne ich Deutsch.]]',
+  'در سؤال با کلمه پرسشی ([[W-Frage]])، کلمه پرسشی اول می‌آید و فعل دوم: [[Wo wohnst du?]]',
+  'در سؤال بله/خیر، فعل صرف‌شده اول جمله می‌آید: [[Wohnst du in Berlin?]]'
+ ],
+ tb:{h:['کلمه پرسشی','معنی'], r:[
+  ['[[wer]]','چه کسی'],['[[was]]','چه چیزی'],['[[wo]]','کجا'],['[[woher]]','از کجا'],['[[wohin]]','به کجا'],
+  ['[[wann]]','کی، چه زمانی'],['[[wie]]','چطور'],['[[warum]]','چرا'],['[[wie viel]]','چقدر']]},
+ eg:[['Heute gehe ich ins Kino.','امروز به سینما می‌روم.'],['Woher kommst du?','اهل کجایی؟'],['Kommst du morgen?','فردا می‌آیی؟']],
+ ex:[
+  ['___ wohnst du?','کجا','کجا زندگی می‌کنی؟','Wo'],
+  ['___ kommst du?','از کجا','اهل کجایی؟','Woher'],
+  ['___ geht es dir?','چطور','حالت چطور است؟','Wie'],
+  ['___ beginnt der Kurs?','کی، چه زمانی','کلاس کی شروع می‌شود؟','Wann'],
+  ['___ ist das?','چه کسی','این کیست؟','Wer'],
+  ['___ machst du am Wochenende?','چه چیزی','آخر هفته چه کار می‌کنی؟','Was'],
+  ['___ fährst du?','به کجا','کجا می‌روی؟','Wohin'],
+  ['___ lernst du Deutsch?','چرا','چرا آلمانی یاد می‌گیری؟','Warum'],
+  ['Heute ___ ich ins Kino.','gehen','امروز به سینما می‌روم.','gehe'],
+  ['Morgen ___ wir nach Berlin.','fahren','فردا به برلین می‌رویم.','fahren'],
+  ['___ du Kaffee?','trinken · سؤال بله/خیر','قهوه می‌نوشی؟','Trinkst'],
+  ['Am Montag ___ er nicht.','arbeiten','دوشنبه‌ها او کار نمی‌کند.','arbeitet']
+ ]},
+
+{id:'a1-09', lv:'A1', t:'فعل‌های جداشدنی', s:'فعل جداشدنی', de:'Trennbare Verben',
+ p:[
+  'بعضی فعل‌ها پیشوندی دارند که در جمله ساده از فعل جدا می‌شود و به آخر جمله می‌رود: [[aufstehen]] ← [[Ich stehe um 7 Uhr auf.]]',
+  'پیشوندهای جداشدنی رایج: [[an-]]، [[auf-]]، [[aus-]]، [[ein-]]، [[mit-]]، [[ab-]]، [[zurück-]]، [[fern-]]، [[vor-]]',
+  'تکیه تلفظ روی پیشوند است: [[ANrufen]]، [[EINkaufen]].',
+  'اگر فعل وجهی (مثل [[müssen]]) در جمله باشد، فعل جداشدنی به شکل مصدر کامل آخر جمله می‌آید: [[Ich muss früh aufstehen.]]'
+ ],
+ tb:{h:['مصدر','معنی','مثال'], r:[
+  ['[[aufstehen]]','بلند شدن (از رختخواب)','[[Ich stehe um 7 Uhr auf.]]'],
+  ['[[anrufen]]','تلفن زدن','[[Er ruft seine Mutter an.]]'],
+  ['[[einkaufen]]','خرید کردن','[[Wir kaufen im Supermarkt ein.]]'],
+  ['[[fernsehen]]','تلویزیون تماشا کردن','[[Sie sieht abends fern.]]'],
+  ['[[mitkommen]]','همراه آمدن','[[Kommst du mit?]]']]},
+ eg:[['Wann fängt der Film an?','فیلم کی شروع می‌شود؟'],['Ich kaufe heute ein.','امروز خرید می‌کنم.'],['Ich muss morgen früh aufstehen.','فردا باید زود بیدار شوم.']],
+ ex:[
+  ['Ich ___ um 7 Uhr ___.','aufstehen','من ساعت هفت بیدار می‌شوم.',['stehe','auf']],
+  ['Er ___ seine Mutter ___.','anrufen','او به مادرش زنگ می‌زند.',['ruft','an']],
+  ['Wir ___ im Supermarkt ___.','einkaufen','ما در سوپرمارکت خرید می‌کنیم.',['kaufen','ein']],
+  ['___ du heute Abend ___?','fernsehen','امشب تلویزیون تماشا می‌کنی؟',['Siehst','fern']],
+  ['Der Kurs ___ um 9 Uhr ___.','anfangen','کلاس ساعت نُه شروع می‌شود.',['fängt','an']],
+  ['___ ihr ins Kino ___?','mitkommen','شما (جمع) هم به سینما می‌آیید؟',['Kommt','mit']],
+  ['Der Zug ___ um 8 Uhr ___.','abfahren','قطار ساعت هشت حرکت می‌کند.',['fährt','ab']],
+  ['Ich ___ meine Freunde ___.','einladen','من دوستانم را دعوت می‌کنم.',['lade','ein']],
+  ['Wann ___ das Flugzeug ___?','ankommen','هواپیما کی می‌رسد؟',['kommt','an']],
+  ['Ich muss morgen früh ___.','aufstehen','فردا باید زود بیدار شوم.','aufstehen'],
+  ['Sie ___ ihr Zimmer ___.','aufräumen · او (مؤنث)','او اتاقش را مرتب می‌کند.',['räumt','auf']],
+  ['Wir ___ um 10 Uhr ___.','zurückkommen','ما ساعت ده برمی‌گردیم.',['kommen','zurück']]
+ ]},
+
+{id:'a1-10', lv:'A1', t:'فعل‌های وجهی', s:'فعل وجهی', de:'Modalverben',
+ p:[
+  'فعل‌های وجهی به فعل اصلی معنی «توانستن»، «باید»، «خواستن» و مانند این‌ها می‌دهند.',
+  'فعل وجهی صرف می‌شود و در جایگاه دوم می‌آید؛ فعل اصلی به شکل مصدر به آخر جمله می‌رود: [[Ich kann gut schwimmen.]]',
+  'شکل [[ich]] و [[er/sie/es]] در فعل‌های وجهی یکی است و پسوند [[-t]] نمی‌گیرد: [[ich kann]]، [[er kann]]، [[er möchte]]. بیشتر آن‌ها در مفرد حرف صدادار را هم عوض می‌کنند: [[können → ich kann]]، [[dürfen → ich darf]].',
+  '[[können]]: توانستن، بلد بودن. [[müssen]]: باید (اجبار). [[wollen]]: خواستن، قصد داشتن. [[möchten]]: مایل بودن (مؤدبانه). [[dürfen]]: اجازه داشتن. [[sollen]]: باید (به توصیه یا دستور کسی دیگر).'
+ ],
+ tb:[{h:['ضمیر','[[können]]','[[müssen]]','[[wollen]]','[[möchten]]'], r:[
+  ['[[ich]]','[[kann]]','[[muss]]','[[will]]','[[möchte]]'],
+  ['[[du]]','[[kannst]]','[[musst]]','[[willst]]','[[möchtest]]'],
+  ['[[er/sie/es]]','[[kann]]','[[muss]]','[[will]]','[[möchte]]'],
+  ['[[wir]]','[[können]]','[[müssen]]','[[wollen]]','[[möchten]]'],
+  ['[[ihr]]','[[könnt]]','[[müsst]]','[[wollt]]','[[möchtet]]'],
+  ['[[sie/Sie]]','[[können]]','[[müssen]]','[[wollen]]','[[möchten]]']]},
+  {h:['ضمیر','[[dürfen]]','[[sollen]]'], r:[
+  ['[[ich]]','[[darf]]','[[soll]]'],
+  ['[[du]]','[[darfst]]','[[sollst]]'],
+  ['[[er/sie/es]]','[[darf]]','[[soll]]'],
+  ['[[wir]]','[[dürfen]]','[[sollen]]'],
+  ['[[ihr]]','[[dürft]]','[[sollt]]'],
+  ['[[sie/Sie]]','[[dürfen]]','[[sollen]]']]}],
+ eg:[['Ich kann gut kochen.','من خوب آشپزی بلدم.'],['Du musst heute arbeiten.','تو امروز باید کار کنی.'],['Wir möchten einen Kaffee trinken.','ما می‌خواهیم یک قهوه بنوشیم.'],['Hier darf man nicht rauchen.','اینجا سیگار کشیدن ممنوع است.']],
+ ex:[
+  ['Ich ___ gut schwimmen.','können','من خوب شنا بلدم.','kann'],
+  ['Du ___ heute arbeiten.','müssen','تو امروز باید کار کنی.','musst'],
+  ['Er ___ nach Deutschland fahren.','wollen','او می‌خواهد به آلمان برود.','will'],
+  ['Wir ___ einen Kaffee trinken.','möchten','ما می‌خواهیم یک قهوه بنوشیم.','möchten'],
+  ['Hier ___ man nicht rauchen.','dürfen','اینجا سیگار کشیدن ممنوع است.','darf'],
+  ['___ du Deutsch sprechen?','können','آلمانی بلدی؟','Kannst'],
+  ['Ihr ___ mehr lernen.','müssen','شما (جمع) باید بیشتر درس بخوانید.','müsst'],
+  ['Sie ___ morgen früh aufstehen.','müssen · او (مؤنث)','او فردا باید زود بیدار شود.','muss'],
+  ['___ ich hier sitzen?','dürfen','اجازه هست اینجا بنشینم؟','Darf'],
+  ['Was ___ du trinken?','möchten','چه می‌خواهی بنوشی؟','möchtest'],
+  ['Ich kann heute nicht ___.','kommen','امروز نمی‌توانم بیایم.','kommen'],
+  ['Der Arzt sagt, ich ___ viel Wasser trinken.','sollen','دکتر می‌گوید باید زیاد آب بنوشم.','soll']
+ ]},
+
+{id:'a1-11', lv:'A1', t:'صفت‌های ملکی', s:'صفت ملکی', de:'Possessivartikel',
+ p:[
+  'صفت ملکی (مال من، مال تو و ...) جای حرف تعریف را می‌گیرد و پسوندش مثل [[ein]] و [[kein]] است.',
+  'پسوند به اسمِ بعد از آن بستگی دارد، نه به صاحبش: [[mein Vater]]، [[meine Mutter]]، [[mein Kind]]، [[meine Eltern]]. مذکر در [[Akkusativ]]: [[meinen Vater]].',
+  'وقتی [[euer]] پسوند بگیرد، [[e]] دومش می‌افتد: [[eure Mutter]].',
+  'دقت کنید: [[ihr]] هم یعنی «مال او (مؤنث)» و هم «مال آن‌ها»؛ [[Ihr]] با I بزرگ یعنی «مال شما (رسمی)».'
+ ],
+ tb:{h:['ضمیر','مال ...','مذکر / خنثی','مؤنث / جمع'], r:[
+  ['[[ich]]','من','[[mein]]','[[meine]]'],
+  ['[[du]]','تو','[[dein]]','[[deine]]'],
+  ['[[er / es]]','او (مذکر / خنثی)','[[sein]]','[[seine]]'],
+  ['[[sie]]','او (مؤنث)','[[ihr]]','[[ihre]]'],
+  ['[[wir]]','ما','[[unser]]','[[unsere]]'],
+  ['[[ihr]]','شما (جمع)','[[euer]]','[[eure]]'],
+  ['[[sie]]','آن‌ها','[[ihr]]','[[ihre]]'],
+  ['[[Sie]]','شما (رسمی)','[[Ihr]]','[[Ihre]]']]},
+ eg:[['Das ist mein Bruder.','این برادر من است.'],['Wie ist deine Telefonnummer?','شماره تلفنت چند است؟'],['Sie besucht ihre Eltern.','او (مؤنث) به دیدن پدر و مادرش می‌رود.']],
+ ex:[
+  ['Das ist ___ Vater.','من','این پدر من است.','mein'],
+  ['Das ist ___ Mutter.','من','این مادر من است.','meine'],
+  ['Wo ist ___ Handy?','تو','موبایلت کجاست؟','dein'],
+  ['Er liebt ___ Frau.','او (مذکر)','او همسرش را دوست دارد.','seine'],
+  ['Sie besucht ___ Bruder.','او (مؤنث) · Akkusativ','او به دیدن برادرش می‌رود.','ihren'],
+  ['___ Wohnung ist groß.','ما','آپارتمان ما بزرگ است.','Unsere'],
+  ['Ist das ___ Auto?','شما (جمع)','این ماشین شماست؟','euer'],
+  ['Wie ist ___ Name?','شما (رسمی)','نام شما چیست؟','Ihr'],
+  ['Ich suche ___ Schlüssel.','من · Akkusativ','دنبال کلیدم می‌گردم.','meinen'],
+  ['Das sind ___ Kinder.','آن‌ها','این‌ها بچه‌های آن‌ها هستند.','ihre'],
+  ['Wo sind ___ Eltern?','تو','پدر و مادرت کجا هستند؟','deine'],
+  ['Wir besuchen ___ Großmutter.','ما','ما به دیدن مادربزرگمان می‌رویم.','unsere']
+ ]},
+
+{id:'a1-12', lv:'A1', t:'فعل امر', s:'فعل امر', de:'Der Imperativ',
+ p:[
+  'برای دستور، خواهش یا پیشنهاد از فعل امر استفاده می‌کنیم. فعل امر سه شکل دارد:',
+  '[[du]]: ریشه فعل، بدون پسوند [[-st]] و بدون ضمیر: [[Komm!]]، [[Mach!]]. اگر ریشه به [[t]] یا [[d]] ختم شود (یا مثل [[öffn-]] بدون [[e]] تلفظش سخت باشد)، یک [[e]] اضافه می‌شود: [[Warte!]]، [[Arbeite!]]، [[Öffne!]]. فعل‌هایی که [[e]] را به [[i]] یا [[ie]] تبدیل می‌کنند، در امر هم تبدیل می‌کنند: [[Sprich!]]، [[Lies!]]، [[Nimm!]]. اما تبدیل [[a → ä]] در امر اتفاق نمی‌افتد: [[Fahr!]]، [[Schlaf!]]',
+  '[[ihr]]: همان شکل زمان حال، بدون ضمیر: [[Kommt!]]، [[Macht!]]',
+  '[[Sie]]: مصدر و بعد [[Sie]]: [[Kommen Sie!]]',
+  '[[sein]] بی‌قاعده است: [[Sei!]]، [[Seid!]]، [[Seien Sie!]]. کلمه [[bitte]] امر را مؤدبانه‌تر می‌کند: [[Komm bitte!]]'
+ ],
+ tb:{h:['مصدر','[[du]]','[[ihr]]','[[Sie]]'], r:[
+  ['[[kommen]]','[[Komm!]]','[[Kommt!]]','[[Kommen Sie!]]'],
+  ['[[sprechen]]','[[Sprich!]]','[[Sprecht!]]','[[Sprechen Sie!]]'],
+  ['[[fahren]]','[[Fahr!]]','[[Fahrt!]]','[[Fahren Sie!]]'],
+  ['[[aufstehen]]','[[Steh auf!]]','[[Steht auf!]]','[[Stehen Sie auf!]]'],
+  ['[[sein]]','[[Sei!]]','[[Seid!]]','[[Seien Sie!]]']]},
+ eg:[['Komm bitte schnell!','لطفاً زود بیا!'],['Lies den Text!','متن را بخوان!'],['Nehmen Sie bitte Platz!','لطفاً بنشینید!']],
+ ex:[
+  ['___ bitte langsam!','sprechen · du','لطفاً آهسته صحبت کن!','Sprich'],
+  ['___ mal her!','kommen · du','بیا اینجا!','Komm'],
+  ['___ das Fenster!','öffnen · du','پنجره را باز کن!','Öffne'],
+  ['___ Sie bitte Platz!','nehmen · Sie','لطفاً بنشینید!','Nehmen'],
+  ['___ leise!','sein · ihr','ساکت باشید! (شما جمع)','Seid'],
+  ['___ ruhig!','sein · du','آرام باش!','Sei'],
+  ['___ den Text!','lesen · du','متن را بخوان!','Lies'],
+  ['___ nicht so schnell!','fahren · du','این‌قدر تند نران!','Fahr'],
+  ['___ bitte die Tür!','schließen · ihr','لطفاً در را ببندید! (شما جمع)','Schließt'],
+  ['___ Sie bitte einen Moment!','warten · Sie','لطفاً یک لحظه صبر کنید!','Warten'],
+  ['___ früh ___!','aufstehen · du','زود بیدار شو!',['Steh','auf']],
+  ['___ den Kuchen!','essen · du','کیک را بخور!','Iss']
+ ]},
+
+{id:'a1-13', lv:'A1', t:'حروف اضافه زمان', s:'[[um / am / im]]', de:'Temporale Präpositionen',
+ p:[
+  '[[um]] برای ساعت: [[um 8 Uhr]]',
+  '[[am]] برای روزها و بخش‌های روز: [[am Montag]]، [[am Wochenende]]، [[am Morgen]]، [[am Abend]]. استثنا: [[in der Nacht]] (شب).',
+  '[[im]] برای ماه‌ها و فصل‌ها: [[im Mai]]، [[im Sommer]]',
+  '[[von … bis]] برای بازه زمانی: [[von 9 bis 17 Uhr]]'
+ ],
+ tb:{h:['حرف اضافه','کاربرد','مثال'], r:[
+  ['[[um]]','ساعت','[[um 8 Uhr]]'],
+  ['[[am]]','روز و بخش‌های روز','[[am Montag, am Abend]]'],
+  ['[[im]]','ماه و فصل','[[im Mai, im Winter]]'],
+  ['[[von … bis]]','بازه زمانی','[[von 9 bis 17 Uhr]]']]},
+ eg:[['Der Kurs beginnt um 9 Uhr.','کلاس ساعت نُه شروع می‌شود.'],['Am Wochenende schlafe ich lange.','آخر هفته‌ها زیاد می‌خوابم.'],['Im Sommer ist es warm.','تابستان هوا گرم است.']],
+ ex:[
+  ['Der Kurs beginnt ___ 9 Uhr.','um / am / im','کلاس ساعت نُه شروع می‌شود.','um'],
+  ['___ Montag arbeite ich nicht.','um / am / im','دوشنبه‌ها کار نمی‌کنم.','Am'],
+  ['___ Sommer fahren wir ans Meer.','um / am / im','تابستان به کنار دریا می‌رویم.','Im'],
+  ['Ich habe ___ Dienstag Zeit.','um / am / im','سه‌شنبه وقت دارم.','am'],
+  ['Mein Geburtstag ist ___ Mai.','um / am / im','تولدم در ماه مه است.','im'],
+  ['Das Geschäft ist ___ 9 ___ 18 Uhr geöffnet.','von … bis','مغازه از ساعت نُه تا هجده باز است.',['von','bis']],
+  ['___ Abend sehe ich fern.','um / am / im','عصرها تلویزیون تماشا می‌کنم.','Am'],
+  ['___ Winter ist es kalt.','um / am / im','زمستان هوا سرد است.','Im'],
+  ['Wir treffen uns ___ halb acht.','um / am / im','ساعت هفت و نیم همدیگر را می‌بینیم.','um'],
+  ['___ Wochenende besuche ich meine Eltern.','um / am / im','آخر هفته به دیدن پدر و مادرم می‌روم.','Am'],
+  ['___ der Nacht schlafe ich.','am / in','شب‌ها می‌خوابم.','In'],
+  ['Der Zug fährt ___ 6 Uhr ab.','um / am / im','قطار ساعت شش حرکت می‌کند.','um']
+ ]}
+];
+
+/* ============================================================
+   SPRACHKISTE: engine, state, rendering
+   ============================================================ */
+
+/* ---------- small helpers ---------- */
+var FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+function faNum(n){ return String(n).replace(/[0-9]/g, function(d){ return FA_DIGITS.charAt(+d); }); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escAttr(s){ return esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function rich(s){ return esc(s).replace(/\[\[(.+?)\]\]/g, function(_, g){ return '<span class="de" dir="ltr" lang="de">'+g+'</span>'; }); }
+function h36(s){ var h = 5381; for(var i=0;i<s.length;i++){ h = ((h<<5) + h + s.charCodeAt(i)) | 0; } return (h>>>0).toString(36); }
+function byId(id){ return document.getElementById(id); }
+function card(inner){ return '<div class="card">'+inner+'</div>'; }
+function pressed(on){ return ' aria-pressed="'+(on ? 'true' : 'false')+'"'; }
+function artHtml(s, plural){
+  var m = /^(der|die|das) (.+)$/.exec(s);
+  if(!m) return esc(s);
+  return '<span class="'+(plural ? 'art-pl' : 'art-'+m[1])+'">'+m[1]+'</span> '+esc(m[2]);
+}
+
+/* ---------- speech (browser text-to-speech, German voice) ---------- */
+var HAS_TTS = typeof window !== 'undefined' && !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function';
+var SPEAKER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.6l4.4 3.7V5.8L7.6 9.5H4z" fill="currentColor"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+var deVoice = null, voicesKnown = false, voiceWarned = false;
+function findVoice(){
+  try{
+    var vs = window.speechSynthesis.getVoices() || [];
+    if(vs.length) voicesKnown = true;
+    deVoice = vs.filter(function(v){ return /^de([-_]|$)/i.test(v.lang); })[0] || null;
+  }catch(e){}
+}
+if(HAS_TTS){
+  findVoice();
+  try{
+    if(window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', findVoice);
+    else window.speechSynthesis.onvoiceschanged = findVoice;
+  }catch(e){}
+}
+function speakBtn(text, small){
+  if(!HAS_TTS || !text) return '';
+  return '<button type="button" class="speakBtn'+(small?' small':'')+'" data-action="speak" data-text="'+escAttr(text)+'" aria-label="پخش تلفظ" title="پخش تلفظ">'+SPEAKER_SVG+'</button>';
+}
+function speak(text){
+  if(!HAS_TTS || !text) return;
+  var clean = String(text).replace(/_+/g, ' ').replace(/[→…]/g, ', ').replace(/\s+/g, ' ').trim();
+  try{
+    var synth = window.speechSynthesis;
+    if(!deVoice) findVoice();
+    if(voicesKnown && !deVoice && !voiceWarned){
+      voiceWarned = true;
+      toast('روی این دستگاه صدای آلمانی پیدا نشد؛ تلفظ ممکن است دقیق نباشد.');
+    }
+    /* cancel only when something is playing, then speak */
+    if(synth.speaking || synth.pending) synth.cancel();
+    if(synth.paused) synth.resume();
+    var u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'de-DE'; u.rate = 0.9;
+    if(deVoice) u.voice = deVoice;
+    synth.speak(u);
+  }catch(e){}
+}
+
+/* ---------- Leitner scheduling ---------- */
+var BOX_DAYS = [1, 2, 4, 8, 16];
+var MASTERED_BOX = 3;
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function addDays(s, n){ var d = new Date(s+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+function isDue(it, today){ return !it || !it.d || it.d <= today; }
+function schedule(it, ok, today){
+  var n = it ? {b:it.b||0, d:it.d||today, s:it.s||0, c:it.c||0} : {b:0, d:today, s:0, c:0};
+  var early = !!(it && it.s > 0 && !isDue(it, today));
+  n.s += 1;
+  if(ok){
+    n.c += 1;
+    /* extra practice before a card is due does not move it up a box */
+    if(!early){ n.b = Math.min(n.b+1, 5); n.d = addDays(today, BOX_DAYS[n.b-1]); }
+  } else { n.b = 1; n.d = today; }
+  return n;
+}
+function weight(it){ return it ? Math.max(1, 6-(it.b||0)) : 6; }
+
+/* ============================================================
+   GERMAN CONJUGATION ENGINE
+   ============================================================ */
+var TENSES = ['praes','praet','perf','fut','imp','impS'];
+var TENSE_META = {
+  praes:{label:'Präsens', short:'Präsens', fa:'حال'},
+  praet:{label:'Präteritum', short:'Präteritum', fa:'گذشته ساده'},
+  perf:{label:'Perfekt', short:'Perfekt', fa:'ماضی نقلی'},
+  fut:{label:'Futur I', short:'Futur I', fa:'آینده'},
+  imp:{label:'Imperativ du/ihr', short:'Imp. du/ihr', fa:'امر خودمانی'},
+  impS:{label:'Imperativ Sie', short:'Imp. Sie', fa:'امر رسمی'}
+};
+var TABLE_TENSES = ['praes','praet','perf','fut'];
+var PERSON_LABELS = ['ich','du','er / sie / es','wir','ihr','sie / Sie'];
+var TTS_PRON = ['ich','du','er','wir','ihr','sie'];
+var AUX = { h:['habe','hast','hat','haben','habt','haben'], s:['bin','bist','ist','sind','seid','sind'] };
+var WERDEN = ['werde','wirst','wird','werden','werdet','werden'];
+
+function vBase(v){ return v.sep ? v.i.slice(v.sep.length) : v.i; }
+function addSep(f, v){ return v.sep ? f+' '+v.sep : f; }
+function deStem(b){ if(/(ern|eln)$/.test(b)) return b.slice(0,-1); if(/en$/.test(b)) return b.slice(0,-2); return b.slice(0,-1); }
+function needE(st){ return /[td]$/.test(st) || /chn$/.test(st) || /[^aeiouäöüylrhmn][mn]$/.test(st); }
+function presRegular(b){
+  var st = deStem(b), e = needE(st), sib = /[sßzx]$/.test(st);
+  var ich = /eln$/.test(b) ? st.slice(0,-2)+'le' : st+'e';
+  var du = e ? st+'est' : (sib ? st+'t' : st+'st');
+  var er = e ? st+'et' : st+'t';
+  return [ich, du, er, b, er, b];
+}
+function presForms(v){
+  var f;
+  if(Array.isArray(v.p)) f = v.p.slice();
+  else { f = presRegular(vBase(v)); if(v.p){ for(var k in v.p) f[+k] = v.p[k]; } }
+  return f.map(function(x){ return addSep(x, v); });
+}
+function strongPret(s){
+  var td = /[td]$/.test(s), sib = /[sßzx]$/.test(s);
+  return [s, (td||sib) ? s+'est' : s+'st', s, s+'en', td ? s+'et' : s+'t', s+'en'];
+}
+function weakPret(s){ return [s, s+'st', s, s+'n', s+'t', s+'n']; }
+function pretForms(v){
+  var f;
+  if(v.pt) f = strongPret(v.pt);
+  else if(v.ptw) f = weakPret(v.ptw);
+  else { var st = deStem(vBase(v)); f = weakPret(st + (needE(st) ? 'ete' : 'te')); }
+  return f.map(function(x){ return addSep(x, v); });
+}
+function perfForms(v){ return AUX[v.aux].map(function(a){ return a+' '+v.pp; }); }
+function futForms(v){ return WERDEN.map(function(w){ return w+' '+v.i; }); }
+function impDu(v){
+  if(v.nI) return null;
+  var f = v.im;
+  if(!f){ var st = deStem(vBase(v)); f = needE(st) ? st+'e' : st; }
+  return addSep(f, v);
+}
+function impIhr(v){ return v.nI ? null : presForms(v)[4]; }
+function impSie(v){ return v.nI ? null : (v.iS || vBase(v)) + ' Sie' + (v.sep ? ' '+v.sep : ''); }
+function deForm(v, tense, idx){
+  if(tense==='praes') return presForms(v)[idx];
+  if(tense==='praet') return pretForms(v)[idx];
+  if(tense==='perf') return perfForms(v)[idx];
+  return futForms(v)[idx];
+}
+
+/* ============================================================
+   FARSI PROMPT ENGINE
+   ============================================================ */
+var ZW = '‌';
+var FA_SUBJ = ['من','تو','او','ما','شما (جمع)','آن‌ها'];
+var FA_PRES_END = ['م','ی','د','یم','ید','ند'];
+var FA_PAST_END = ['م','ی','','یم','ید','ند'];
+var FA_PERF_END = ['ه'+ZW+'ام','ه'+ZW+'ای','ه است','ه'+ZW+'ایم','ه'+ZW+'اید','ه'+ZW+'اند'];
+var FA_FUT = ['خواهم','خواهی','خواهد','خواهیم','خواهید','خواهند'];
+var FA_BE = ['هستم','هستی','است','هستیم','هستید','هستند'];
+var ADV = {
+  d:{praes:'هر روز', praet:'دیروز', perf:'قبلاً', fut:'فردا'},
+  y:{praes:'هر سال', praet:'پارسال', perf:'قبلاً', fut:'سال بعد'},
+  s:{praes:'الان', praet:'آن موقع', perf:'قبلاً', fut:'به'+ZW+'زودی'}
+};
+function faVerb(v, tense, i){
+  var pj = v.fpj || '', verb;
+  if(tense==='praes') verb = v.be ? FA_BE[i] : pj + (v.nm ? '' : 'می'+ZW) + v.fr + FA_PRES_END[i];
+  else if(tense==='praet') verb = pj + (v.st && !v.be && !v.nm ? 'می'+ZW : '') + v.fp + FA_PAST_END[i];
+  else if(tense==='perf') verb = pj + v.fp + FA_PERF_END[i];
+  else verb = pj + FA_FUT[i] + ' ' + v.fp;
+  var parts = [];
+  if(v.fobj) parts.push(v.fobj);
+  if(v.fpre) parts.push(v.fpre);
+  parts.push(verb);
+  return parts.join(' ');
+}
+
+function buildVerbQ(v, cat){
+  var q = {key:'v'+v.id+cat, kind:'verb', v:v, cat:cat, idx:-1};
+  if(cat==='imp'){
+    var pl = Math.random() < 0.5;
+    q.person = pl ? 'ihr' : 'du';
+    q.answer = pl ? impIhr(v) : impDu(v);
+    if(!pl){
+      /* regular du-imperatives may also end in -e (mach / mache) */
+      var st0 = deStem(vBase(v)), base = v.im || st0;
+      if(base===st0 && /[^aeiouäöüy]$/.test(base)) q.alts = [q.answer, addSep(base+'e', v)];
+    }
+    q.sentence = (pl ? v.fi[1] : v.fi[0]) + '! ' + (pl ? '(به چند دوست)' : '(به یک دوست)');
+    q.say = q.answer;
+  } else if(cat==='impS'){
+    q.person = 'Sie';
+    q.answer = impSie(v);
+    q.sentence = 'لطفاً ' + v.fi[1] + '. (رسمی)';
+    q.say = q.answer;
+  } else {
+    var idx = Math.floor(Math.random()*6);
+    var formal = idx===5 && Math.random() < 0.4;
+    var adv = (v.st ? ADV.s : v.yr ? ADV.y : ADV.d)[cat];
+    q.idx = idx;
+    q.person = idx===5 ? (formal ? 'Sie' : 'sie (Pl.)') : PERSON_LABELS[idx];
+    q.answer = deForm(v, cat, idx);
+    q.sentence = adv + '، ' + (formal ? 'شما (رسمی)' : FA_SUBJ[idx]) + ' ' + faVerb(v, cat, formal ? 4 : idx) + '.';
+    q.say = (formal ? 'Sie' : TTS_PRON[idx]) + ' ' + q.answer;
+  }
+  return q;
+}
+
+/* ============================================================
+   ANSWER CHECKING (typing mode)
+   ============================================================ */
+var RANK = {empty:0, bad:1, near:2, ok:3};
+var PRONOUN_RE = /^(ich|du|er|sie|es|wir|ihr|man)\s+/i;
+function normBasic(s){
+  s = String(s || '');
+  if(s.normalize) s = s.normalize('NFC');
+  return s.replace(/[.,!?;:"„“”«»'’‚‘()¡¿]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function foldUml(s){ return s.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss'); }
+function compareOne(input, expected, strip){
+  var a = normBasic(input), e = normBasic(expected);
+  if(strip && PRONOUN_RE.test(a) && !PRONOUN_RE.test(e)) a = a.replace(PRONOUN_RE, '');
+  if(!a) return {res:'empty'};
+  if(a === e) return {res:'ok'};
+  var al = a.toLowerCase(), el = e.toLowerCase();
+  if(al === el) return {res:'near', why:'case'};
+  if(foldUml(al) === foldUml(el)) return {res:'near', why:'uml'};
+  return {res:'bad'};
+}
+function checkVocab(input, expected){
+  var r = compareOne(input, expected, false);
+  var m = /^(der|die|das) (.+)$/.exec(expected);
+  if(r.res==='bad' && m){
+    var a = foldUml(normBasic(input).toLowerCase()), noun = foldUml(m[2].toLowerCase());
+    var am = /^(der|die|das|den|dem|des|ein|eine)\s+(.+)$/.exec(a);
+    if(a === noun) r.why = 'noArt';
+    else if(am && am[2] === noun) r.why = 'art';
+  }
+  return r;
+}
+function checkAnswer(q, input){
+  var alts = q.kind==='verb' ? (q.alts || [q.answer]) : q.kind==='phrase' ? [q.p.de] : [q.w.de];
+  var best = null;
+  alts.forEach(function(a){
+    var r = q.kind==='vocab' ? checkVocab(input, a) : compareOne(input, a, q.kind==='verb' && q.idx >= 0);
+    if(!best || RANK[r.res] > RANK[best.res]) best = r;
+  });
+  return best;
+}
+function checkBlanks(inputs, answers){
+  var parts = answers.map(function(ans, i){ return compareOne(inputs[i] || '', ans, false); });
+  var res = 'ok', why = '';
+  parts.forEach(function(p){
+    if(p.res==='bad' || p.res==='empty') res = 'bad';
+    else if(p.res==='near' && res==='ok'){ res = 'near'; why = p.why; }
+  });
+  return {res:res, why:res==='near' ? why : ''};
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+var MODES = ['verbs','phrases','vocab','grammar'];
+var MODE_LABELS = {verbs:'فعل‌ها', phrases:'عبارت‌ها', vocab:'واژگان', grammar:'گرامر'};
+var LEVELS = ['A1','A2','B1','B2'];
+function newStore(extra){ var s = {l:{}, s:{n:0, c:0}, rq:[]}; for(var k in extra) s[k] = extra[k]; return s; }
+var state = {
+  mode:'verbs', cardNo:1, tick:0, stage:0, q:null, lastKey:null, loaded:false, ahead:false,
+  typing:false, autoSpeak:false, typed:null, resetAsk:false, focusNext:null, serverOK:true,
+  v: newStore({cats:new Set(TENSES)}),
+  p: newStore({lv:'A1'}),
+  w: newStore({lv:'A1', cats:new Set(VCAT_KEYS), open:false}),
+  g: newStore({lv:'A1', topic:null, view:'lesson', open:false})
+};
+function store(){
+  return state.mode==='verbs' ? state.v : state.mode==='phrases' ? state.p : state.mode==='vocab' ? state.w : state.g;
+}
+function levelsFor(mode){
+  var src = mode==='phrases' ? PHRASES : mode==='vocab' ? VOCAB : GRAMMAR;
+  return LEVELS.filter(function(L){ return src.some(function(x){ return x.lv===L; }); });
+}
+function topicsFor(lv){ return GRAMMAR.filter(function(t){ return t.lv===lv; }); }
+function currentTopic(){
+  var ts = topicsFor(state.g.lv);
+  for(var i=0;i<ts.length;i++){ if(ts[i].id===state.g.topic) return ts[i]; }
+  return null;
+}
+function ensureTopic(){
+  if(state.g.topic==='all') return;
+  if(!currentTopic()){ var ts = topicsFor(state.g.lv); state.g.topic = ts.length ? ts[0].id : null; }
+}
+
+/* ---------- card pools per mode ---------- */
+function verbEntries(){
+  var out = [];
+  VERBS.forEach(function(v){
+    TENSES.forEach(function(c){
+      if(!state.v.cats.has(c)) return;
+      if((c==='imp' || c==='impS') && v.nI) return;
+      out.push({key:'v'+v.id+c, build:function(){ return buildVerbQ(v, c); }});
+    });
+  });
+  return out;
+}
+function phraseEntries(){
+  return PHRASES.filter(function(p){ return p.lv===state.p.lv; }).map(function(p){
+    var key = 'p'+h36(p.de);
+    return {key:key, build:function(){ return {key:key, kind:'phrase', p:p}; }};
+  });
+}
+function vocabEntries(){
+  var lvItems = VOCAB.filter(function(w){ return w.lv===state.w.lv; });
+  var items = lvItems.filter(function(w){ return state.w.cats.has(w.c); });
+  if(!items.length) items = lvItems;
+  return items.map(function(w){
+    var key = 'w'+h36(w.de);
+    return {key:key, build:function(){ return {key:key, kind:'vocab', w:w}; }};
+  });
+}
+function grammarEntries(){
+  var topics = state.g.topic==='all' ? topicsFor(state.g.lv) : [currentTopic()].filter(Boolean);
+  var out = [];
+  topics.forEach(function(t){
+    t.ex.forEach(function(e){
+      var key = 'g'+h36(t.id+'|'+e[0]+'|'+[].concat(e[3]).join('/'));
+      out.push({key:key, build:function(){ return {key:key, kind:'grammar', t:t, e:e}; }});
+    });
+  });
+  return out;
+}
+function entriesForMode(){
+  if(state.mode==='verbs') return verbEntries();
+  if(state.mode==='phrases') return phraseEntries();
+  if(state.mode==='vocab') return vocabEntries();
+  return grammarEntries();
+}
+function weightedPick(st, pool){
+  var total = 0;
+  pool.forEach(function(e){ total += weight(st.l[e.key]); });
+  var x = Math.random()*total;
+  for(var j=0;j<pool.length;j++){ x -= weight(st.l[pool[j].key]); if(x <= 0) return pool[j]; }
+  return pool[pool.length-1];
+}
+/* Order of preference:
+   1. a card answered wrong a few cards ago,
+   2. reviews that are due (most of the time) mixed with new cards,
+   3. when nothing is due: extra practice, weakest cards first. */
+function pickFrom(st, entries){
+  state.ahead = false;
+  if(!entries.length) return null;
+  var today = todayStr(), keys = {};
+  entries.forEach(function(e){ keys[e.key] = e; });
+  for(var i=0;i<st.rq.length;i++){
+    var r = st.rq[i];
+    if(r.at <= state.tick && keys[r.key] && r.key!==state.lastKey){ st.rq.splice(i,1); return keys[r.key].build(); }
+  }
+  var reviews = [], fresh = [], rest = [], anyDue = false;
+  entries.forEach(function(e){
+    var it = st.l[e.key], due = isDue(it, today);
+    if(due) anyDue = true;
+    if(e.key===state.lastKey) return;
+    if(!it || !it.s) fresh.push(e);
+    else if(due) reviews.push(e);
+    else rest.push(e);
+  });
+  var pool;
+  if(reviews.length && (!fresh.length || Math.random() < 0.75)) pool = reviews;
+  else if(fresh.length) pool = fresh;
+  else { pool = rest; state.ahead = !anyDue; }
+  if(!pool.length) pool = entries;
+  return weightedPick(st, pool).build();
+}
+function pickQuestion(){
+  if(state.mode==='grammar' && state.g.view!=='practice') return null;
+  return pickFrom(store(), entriesForMode());
+}
+function scopeCounts(){
+  var st = store(), today = todayStr(), c = {nw:0, lr:0, ms:0, due:0};
+  entriesForMode().forEach(function(e){
+    var it = st.l[e.key];
+    if(!it || !it.s){ c.nw++; return; }
+    if((it.b||0) >= MASTERED_BOX) c.ms++; else c.lr++;
+    if(isDue(it, today)) c.due++;
+  });
+  return c;
+}
+function promptText(q){
+  if(q.kind==='verb') return q.sentence;
+  if(q.kind==='phrase') return q.p.fa;
+  if(q.kind==='vocab') return q.w.fa;
+  return q.e[2];
+}
+function answerText(q){
+  if(q.kind==='verb') return q.answer;
+  if(q.kind==='phrase') return q.p.de;
+  if(q.kind==='vocab') return q.w.de;
+  return [].concat(q.e[3]).join(' … ');
+}
+function sayText(q){
+  if(q.kind==='verb') return q.say;
+  if(q.kind==='phrase') return q.p.de;
+  if(q.kind==='vocab') return q.w.de;
+  return fillBlanks(q.e[0], [].concat(q.e[3])).text;
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function next(){
+  state.lastKey = state.q ? state.q.key : null;
+  state.tick += 1; state.cardNo += 1;
+  state.stage = 0; state.typed = null;
+  state.q = pickQuestion();
+  render();
+  if(state.q) announce(promptText(state.q));
+}
+function restart(){
+  state.stage = 0; state.cardNo = 1; state.lastKey = null; state.typed = null; state.resetAsk = false;
+  state.tick += 1;
+  state.q = pickQuestion();
+  persist(); render();
+}
+function setMode(m){
+  if(state.mode===m || MODES.indexOf(m)===-1) return;
+  state.mode = m;
+  if(m==='grammar'){ ensureTopic(); state.g.view = state.g.topic==='all' ? 'practice' : 'lesson'; }
+  restart();
+}
+function setLevel(lv){
+  var st = store();
+  if(state.mode==='verbs' || st.lv===lv || levelsFor(state.mode).indexOf(lv)===-1) return;
+  st.lv = lv;
+  if(state.mode==='grammar'){ state.g.topic = null; ensureTopic(); state.g.view = 'lesson'; }
+  restart();
+}
+function toggleTense(k){
+  if(!TENSE_META[k]) return;
+  var c = state.v.cats;
+  if(c.has(k)){ if(c.size===1){ toast('دست‌کم یک زمان باید انتخاب شده باشد.'); return; } c.delete(k); } else c.add(k);
+  restart();
+}
+function toggleVocabCat(k){
+  if(!VCAT[k]) return;
+  var c = state.w.cats;
+  if(c.has(k)){ if(c.size===1){ toast('دست‌کم یک موضوع باید انتخاب شده باشد.'); return; } c.delete(k); } else c.add(k);
+  restart();
+}
+function togglePanel(k){
+  var sig = sigOf(document.activeElement);
+  state[k].open = !state[k].open;
+  renderFilters();
+  refocus(sig);
+}
+function allSubjects(){ state.w.cats = new Set(VCAT_KEYS); restart(); }
+function setTopic(id){
+  if(id!=='all' && !topicsFor(state.g.lv).some(function(t){ return t.id===id; })) return;
+  state.g.topic = id;
+  state.g.view = id==='all' ? 'practice' : 'lesson';
+  state.g.open = false;
+  restart();
+}
+function stepLesson(d){
+  var ts = topicsFor(state.g.lv), cur = currentTopic(), t = cur ? ts[ts.indexOf(cur)+d] : null;
+  if(!t) return;
+  state.focusNext = 'top';
+  setTopic(t.id);
+}
+function startPractice(){ state.g.view = 'practice'; state.focusNext = 'primary'; restart(); }
+function backToLesson(){ state.g.view = 'lesson'; state.focusNext = 'top'; restart(); }
+function showInf(){
+  if(!state.q || state.q.kind!=='verb' || state.stage!==0) return;
+  state.stage = 1; state.focusNext = 'primary'; render();
+}
+function reveal(){
+  if(!state.q || state.stage===2) return;
+  state.stage = 2; state.focusNext = 'primary';
+  if(state.autoSpeak) speak(sayText(state.q));
+  render();
+  announce('جواب: ' + answerText(state.q));
+}
+function giveUp(){
+  if(!state.typing || !state.q || state.stage===2) return;
+  state.typed = {res:'gave', why:'', shown:''};
+  reveal();
+}
+function check(){
+  var q = state.q;
+  if(!state.typing || !q || state.stage===2) return;
+  var host = byId('cardHost'), vals, r = null;
+  if(q.kind==='grammar'){
+    vals = Array.prototype.map.call(host.querySelectorAll('.blankInput'), function(x){ return x.value; });
+    if(vals.some(function(x){ return x.trim(); })) r = checkBlanks(vals, [].concat(q.e[3]));
+  } else {
+    var inp = byId('ans');
+    vals = [inp ? inp.value : ''];
+    if(vals[0].trim()) r = checkAnswer(q, vals[0]);
+  }
+  if(!r){
+    toast('اول جواب را بنویسید، یا «نمی‌دانم» را بزنید.');
+    var f = host.querySelector('.ansInput, .blankInput');
+    if(f) focusEl(f);
+    return;
+  }
+  state.typed = {res:r.res, why:r.why || '', shown:vals.map(function(x){ return x.trim(); }).join(' … ')};
+  reveal();
+}
+function report(ok){
+  var q = state.q;
+  if(!q || state.stage!==2) return;
+  var st = store(), today = todayStr();
+  st.l[q.key] = schedule(st.l[q.key], ok, today);
+  st.s.n += 1; if(ok) st.s.c += 1;
+  if(!ok) st.rq.push({key:q.key, at: state.tick + 3 + Math.floor(Math.random()*4)});
+  persist();
+  state.focusNext = 'primary';
+  next();
+}
+function skip(){ if(!state.q) return; state.focusNext = 'primary'; next(); }
+function setTyping(on){ state.typing = !!on; persist(); render(); }
+function setAutoSpeak(on){ state.autoSpeak = !!on && HAS_TTS; persist(); render(); }
+function askReset(){ state.resetAsk = true; renderSettings(); var b = document.querySelector('[data-action="cancelReset"]'); if(b) focusEl(b); }
+function cancelReset(){ state.resetAsk = false; renderSettings(); var b = document.querySelector('[data-action="askReset"]'); if(b) focusEl(b); }
+function confirmReset(){
+  var st = store(), name = MODE_LABELS[state.mode];
+  st.l = {}; st.s = {n:0, c:0}; st.rq = [];
+  restart();
+  toast('پیشرفت بخش «'+name+'» پاک شد.');
+}
+var lastInput = null;
+function insertChar(ch){
+  var host = byId('cardHost');
+  var inp = (lastInput && host.contains(lastInput)) ? lastInput : host.querySelector('.ansInput, .blankInput');
+  if(!inp || !ch) return;
+  var s = inp.selectionStart, e = inp.selectionEnd, v = inp.value;
+  if(typeof s==='number' && typeof e==='number'){
+    inp.value = v.slice(0, s) + ch + v.slice(e);
+    try{ inp.setSelectionRange(s+1, s+1); }catch(x){}
+  } else inp.value = v + ch;
+  focusEl(inp);
+}
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+var SUBTITLES = {
+  verbs:'۱۰۰ فعل پرکاربرد آلمانی در چهار زمان و شکل امری، با تکرار هوشمند (جعبه لایتنر).',
+  phrases:'عبارت‌های روزمره آلمانی، سطح‌بندی‌شده، با تکرار هوشمند.',
+  vocab:'واژگان آلمانی بر اساس موضوع و سطح، همراه حرف تعریف و شکل جمع.',
+  grammar:'درس‌های کوتاه گرامر به فارسی، هر درس با تمرین.'
+};
+var WHY = {
+  'case':'به حروف بزرگ و کوچک دقت کنید.',
+  'uml':'به جای <span class="de" dir="ltr" lang="de">ae, oe, ue, ss</span> بهتر است <span class="de" dir="ltr" lang="de">ä, ö, ü, ß</span> بنویسید.',
+  'noArt':'حرف تعریف را هم بنویسید (<span class="de" dir="ltr" lang="de">der, die, das</span>).',
+  'art':'حرف تعریف درست نیست.'
+};
+function cardNoHtml(){ return '<span class="cardNo">کارت '+faNum(state.cardNo)+'</span>'; }
+function cardTop(tagHtml, tagLtr){
+  var h = state.ahead ? '<div class="aheadNote">✓ مرورهای امروزِ این بخش تمام شد. ادامه تمرین اختیاری است.</div>' : '';
+  return h + '<div class="eyebrow">'+cardNoHtml()+'<span class="eyebrowTag"'+(tagLtr ? ' dir="ltr" lang="de"' : '')+'>'+tagHtml+'</span></div>';
+}
+function gradeButtons(){
+  return '<div class="btnRow"><button type="button" class="btnTeal" data-action="gotIt" data-primary>✓ بلد بودم</button><button type="button" class="btnBrick" data-action="missedIt">✗ بلد نبودم</button></div>';
+}
+function continueButtons(){
+  var t = state.typed, ok = t.res==='ok' || t.res==='near';
+  var h = '<div class="btnRow"><button type="button" class="'+(ok ? 'btnTeal' : 'btnBrick solid')+'" data-action="'+(ok ? 'gotIt' : 'missedIt')+'" data-primary>ادامه</button></div>';
+  if(t.res==='bad') h += '<button type="button" class="linkBtn" data-action="gotIt">جواب من هم درست بود؛ درست حساب کن</button>';
+  return h;
+}
+function resultButtons(){ return state.typed ? continueButtons() : gradeButtons(); }
+function verdictHtml(){
+  var t = state.typed;
+  if(!t) return '';
+  if(t.res==='gave') return '<div class="verdict bad"><div>جواب درست این است:</div></div>';
+  var cls = t.res==='ok' ? 'ok' : t.res==='near' ? 'near' : 'bad';
+  var msg = t.res==='ok' ? '✓ درست است!' : t.res==='near' ? '✓ درست است، فقط یک نکته:' : '✗ درست نیست.';
+  var h = '<div class="verdict '+cls+'"><div class="vTitle">'+msg+'</div>';
+  h += '<div class="yours">جواب شما: <span class="de" dir="ltr" lang="de">'+esc(t.shown)+'</span></div>';
+  if(WHY[t.why]) h += '<div class="why">'+WHY[t.why]+'</div>';
+  return h + '</div>';
+}
+function stampHtml(inner, say, cls){
+  return '<div class="stampRow"><div class="stamp'+(cls?' '+cls:'')+'" dir="ltr" lang="de">'+inner+'</div>'+(say ? speakBtn(say) : '')+'</div>';
+}
+function inputAttrs(label, hint){
+  return ' type="text" dir="ltr" lang="de" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="'+(hint||'done')+'" aria-label="'+escAttr(label)+'"';
+}
+function answerInput(){ return '<input id="ans" class="ansInput" data-primary placeholder="جواب به آلمانی"'+inputAttrs('جواب را به آلمانی بنویسید')+'>'; }
+function typeControls(){
+  var keys = ['ä','ö','ü','ß'].map(function(c){ return '<button type="button" class="ukey" data-action="ins" data-ch="'+c+'" aria-label="درج '+c+'">'+c+'</button>'; }).join('');
+  return '<div class="umlauts" dir="ltr" lang="de">'+keys+'</div>'
+    + '<div class="btnRow"><button type="button" class="btnTeal" data-action="check">بررسی</button><button type="button" class="btnBrick" data-action="giveUp">نمی‌دانم</button></div>';
+}
+
+function renderModeTabs(){
+  byId('modeTabs').innerHTML = MODES.map(function(m){
+    var on = state.mode===m;
+    return '<button type="button" class="tab'+(on?' active':'')+'" data-action="setMode" data-mode="'+m+'"'+pressed(on)+'>'+MODE_LABELS[m]+'</button>';
+  }).join('');
+}
+function panelToggle(action, label, open){
+  return '<button type="button" class="tab subjToggle" data-action="'+action+'" aria-expanded="'+(open ? 'true' : 'false')+'">'+label+' <span class="caret" aria-hidden="true">'+(open ? '▴' : '▾')+'</span></button>';
+}
+function renderFilters(){
+  var tabs = byId('tabs'), lvl = byId('levelTabs'), sub = byId('subjectTabs');
+  tabs.style.display = state.mode==='verbs' ? '' : 'none';
+  lvl.style.display = state.mode==='verbs' ? 'none' : '';
+  sub.style.display = (state.mode==='vocab' || state.mode==='grammar') ? '' : 'none';
+  if(state.mode==='verbs'){
+    tabs.className = 'tabs tenseGrid';
+    tabs.innerHTML = TENSES.map(function(k){
+      var on = state.v.cats.has(k);
+      return '<button type="button" class="tab tense'+(on?' active':'')+'" data-action="toggleCat" data-key="'+k+'"'+pressed(on)+'><span class="de" dir="ltr" lang="de">'+TENSE_META[k].short+'</span><small>'+TENSE_META[k].fa+'</small></button>';
+    }).join('');
+    return;
+  }
+  var levels = levelsFor(state.mode), cur = store().lv;
+  lvl.innerHTML = levels.map(function(L){
+    return '<button type="button" class="tab lvl'+(L===cur?' active':'')+'" data-action="setLevel" data-level="'+L+'"'+pressed(L===cur)+'><span class="de" dir="ltr">'+L+'</span></button>';
+  }).join('') + (levels.length < LEVELS.length ? '<span class="soon">سطح‌های بعدی به‌زودی اضافه می‌شوند</span>' : '');
+  if(state.mode==='vocab'){
+    var avail = VCAT_KEYS.filter(function(c){ return VOCAB.some(function(w){ return w.c===c && w.lv===state.w.lv; }); });
+    var onCount = avail.filter(function(c){ return state.w.cats.has(c); }).length;
+    var html = panelToggle('toggleSubjPanel', 'موضوع‌ها: '+(onCount===avail.length ? 'همه' : faNum(onCount)+' از '+faNum(avail.length)), state.w.open);
+    if(state.w.open){
+      html += avail.map(function(c){
+        var on = state.w.cats.has(c);
+        return '<button type="button" class="tab'+(on?' active':'')+'" data-action="toggleSubject" data-cat="'+c+'"'+pressed(on)+'>'+esc(VCAT[c])+'</button>';
+      }).join('');
+      if(onCount < avail.length) html += '<button type="button" class="tab all" data-action="allSubjects">انتخاب همه</button>';
+    }
+    sub.innerHTML = html;
+  } else if(state.mode==='grammar'){
+    var ts = topicsFor(state.g.lv), t = currentTopic();
+    var label = state.g.topic==='all' ? 'تمرین همه درس‌ها' : t ? faNum(ts.indexOf(t)+1)+'. '+rich(t.s) : '';
+    var gh = panelToggle('toggleTopicPanel', 'درس‌ها: '+label, state.g.open);
+    if(state.g.open){
+      gh += ts.map(function(x, i){
+        var on = state.g.topic===x.id;
+        return '<button type="button" class="tab'+(on?' active':'')+'" data-action="setTopic" data-topic="'+x.id+'"'+pressed(on)+'><small class="num">'+faNum(i+1)+'</small>'+rich(x.s)+'</button>';
+      }).join('') + '<button type="button" class="tab all'+(state.g.topic==='all'?' active':'')+'" data-action="setTopic" data-topic="all"'+pressed(state.g.topic==='all')+'>تمرین همه درس‌ها</button>';
+    }
+    sub.innerHTML = gh;
+  }
+}
+function renderStats(c){
+  var st = store(), acc = st.s.n ? Math.round(st.s.c/st.s.n*100) : null;
+  var s = faNum(st.s.n)+' کارت دیده‌شده';
+  if(acc!==null) s += '، '+faNum(acc)+'٪ درست';
+  if(c.due>0) s += '، '+faNum(c.due)+' کارت برای مرور';
+  byId('statLine').textContent = s;
+}
+function renderProgress(c){
+  var el = byId('progress'), tot = c.nw + c.lr + c.ms;
+  if(!tot){ el.innerHTML = ''; return; }
+  var pm = (c.ms/tot*100).toFixed(1), pl = (c.lr/tot*100).toFixed(1);
+  var scope = state.mode==='grammar' ? (state.g.topic==='all' ? 'همه درس‌های این سطح' : 'این درس') : 'کارت‌های انتخاب‌شده';
+  el.innerHTML = '<div class="bar" aria-hidden="true"><span class="bm" style="width:'+pm+'%"></span><span class="bl" style="width:'+pl+'%"></span></div>'
+    + '<div class="barText"><span class="scope">'+scope+':</span>'
+    + '<span><i class="dot dm"></i>'+faNum(c.ms)+' مسلط</span>'
+    + '<span><i class="dot dl"></i>'+faNum(c.lr)+' در حال یادگیری</span>'
+    + '<span><i class="dot dn"></i>'+faNum(c.nw)+' جدید</span></div>';
+}
+function renderSettings(){
+  var el = byId('settingsBody');
+  if(!el) return;
+  var name = MODE_LABELS[state.mode];
+  var h = '<label class="switchRow"><input type="checkbox" data-action="toggleTyping"'+(state.typing?' checked':'')+'><span>حالت تایپ: جواب را خودتان بنویسید تا اپ آن را بررسی کند</span></label>';
+  if(HAS_TTS) h += '<label class="switchRow"><input type="checkbox" data-action="toggleAutoSpeak"'+(state.autoSpeak?' checked':'')+'><span>پخش خودکار تلفظ هنگام نمایش جواب</span></label>';
+  if(!state.resetAsk) h += '<button type="button" class="linkBtn danger" data-action="askReset">پاک کردن پیشرفت بخش «'+name+'»</button>';
+  else h += '<div class="resetBox" role="alert"><p>همه پیشرفت بخش «'+name+'» پاک شود؟ این کار برگشت‌پذیر نیست.</p><div class="btnRow"><button type="button" class="btnBrick solid" data-action="confirmReset">بله، پاک کن</button><button type="button" class="btnPlain" data-action="cancelReset">انصراف</button></div></div>';
+  h += '<p class="help">«مسلط» یعنی کارتی که سه بار پیاپی در نوبت مرورش درست جواب داده‌اید. هر کارت بعد از جواب درست، طبق جعبه لایتنر پس از ۱، ۲، ۴، ۸ و ۱۶ روز دوباره می‌آید و با جواب نادرست به جعبه اول برمی‌گردد.</p>';
+  h += '<p class="help kbdHelp">میان‌برهای صفحه‌کلید: <kbd>Space</kbd> نمایش، <kbd>1</kbd> بلد بودم، <kbd>2</kbd> بلد نبودم، <kbd>S</kbd> رد کردن، <kbd>P</kbd> پخش تلفظ</p>';
+  el.innerHTML = h;
+}
+
+/* ---------- verb card ---------- */
+function conjTable(q){
+  var v = q.v;
+  var data = {praes:presForms(v), praet:pretForms(v), perf:perfForms(v), fut:futForms(v)};
+  var h = '<div class="tableWrap"><div class="tableTitle">صرف کامل <span class="de" dir="ltr" lang="de">'+esc(v.i)+'</span></div>';
+  h += '<div class="tableScroll" dir="ltr" data-label="جدول صرف"><table class="conj" dir="ltr" lang="de"><thead><tr><th><span class="sr">Pronomen</span></th>';
+  TABLE_TENSES.forEach(function(c){ h += '<th>'+TENSE_META[c].label+'</th>'; });
+  h += '<td class="sp" aria-hidden="true"><span></span></td></tr></thead><tbody>';
+  for(var i=0;i<6;i++){
+    h += '<tr class="trow"><td class="pron">'+PERSON_LABELS[i]+'</td>';
+    TABLE_TENSES.forEach(function(c){
+      var cur = q.idx===i && q.cat===c;
+      h += '<td'+(cur?' class="cur"':'')+'>'+esc(data[c][i])+'</td>';
+    });
+    h += '<td class="sp" aria-hidden="true"></td></tr>';
+  }
+  h += '</tbody></table></div>';
+  if(!v.nI){
+    var imps = [['du', impDu(v)], ['ihr', impIhr(v)], ['Sie', impSie(v)]];
+    h += '<div class="cmdRow" dir="ltr" lang="de"><span class="soft">Imperativ:</span>';
+    imps.forEach(function(p){
+      var cur = (q.cat==='imp' && q.person===p[0]) || (q.cat==='impS' && p[0]==='Sie');
+      h += '<span><span class="soft">'+p[0]+': </span><span'+(cur?' class="cur"':'')+'>'+esc(p[1])+'</span></span>';
+    });
+    h += '</div>';
+  } else {
+    h += '<div class="note">این فعل شکل امری رایج ندارد.</div>';
+  }
+  h += '<div class="note">فعل کمکی در <span class="de" dir="ltr" lang="de">Perfekt</span>: <span class="de" dir="ltr" lang="de">'+(v.aux==='s'?'sein':'haben')+'</span></div>';
+  return h + '</div>';
+}
+function familyTable(v){
+  var fam = FAMILY_BY_VERB[v.i];
+  if(!fam || !fam.length) return '';
+  var labels = {n:'اسم', a:'صفت', d:'قید'};
+  var present = ['n','a','d'].filter(function(p){ return fam.some(function(f){ return f.pos===p; }); });
+  var h = '<div class="tableWrap"><div class="tableTitle">خانواده کلمه <span class="de" dir="ltr" lang="de">'+esc(v.i)+'</span></div>';
+  h += '<div class="tableScroll" data-label="خانواده کلمه"><table class="fam"><thead><tr>';
+  present.forEach(function(p){ h += '<th>'+labels[p]+'</th>'; });
+  h += '</tr></thead><tbody><tr class="trow">';
+  present.forEach(function(p){
+    h += '<td>';
+    fam.filter(function(f){ return f.pos===p; }).forEach(function(f){
+      h += '<div class="famItem"><span class="de famDe" dir="ltr" lang="de">'+artHtml(f.de, f.pl)+'</span>'+speakBtn(f.de, true)+'<div class="famFa">'+esc(f.fa)+'</div></div>';
+    });
+    h += '</td>';
+  });
+  return h + '</tr></tbody></table></div></div>';
+}
+function renderVerbCard(){
+  var q = state.q;
+  if(!q) return card('<p class="empty">کارتی پیدا نشد.</p>');
+  var h = cardTop(esc(TENSE_META[q.cat].label+' · '+q.person), true);
+  h += '<p class="sentence">'+esc(q.sentence)+'</p><div class="divider"></div>';
+  var inf = '<div class="infWrap"><span class="infWord" dir="ltr" lang="de">'+esc(q.v.i)+'</span>'+speakBtn(q.v.i, true)+'<span class="infGloss">'+esc(q.v.fa)+'</span></div>';
+  if(state.typing && state.stage < 2){
+    h += state.stage===0 ? '<button type="button" class="btn hint" data-action="showInf">راهنما: نمایش مصدر</button>' : inf;
+    h += answerInput() + typeControls();
+  } else {
+    if(state.stage===0) h += '<button type="button" class="btn" data-action="showInf" data-primary>نمایش مصدر</button>';
+    if(state.stage>=1) h += inf;
+    if(state.stage===1) h += '<button type="button" class="btn filled" data-action="showAns" data-primary>نمایش جواب</button>';
+    if(state.stage===2) h += verdictHtml() + stampHtml(esc(q.answer), q.say) + resultButtons() + conjTable(q) + familyTable(q.v);
+  }
+  return card(h);
+}
+
+/* ---------- phrase card ---------- */
+function renderPhraseCard(){
+  var q = state.q;
+  if(!q) return card('<p class="empty">برای این سطح هنوز عبارتی نیست.</p>');
+  var h = cardTop('<span class="de" dir="ltr">'+q.p.lv+'</span> · عبارت');
+  h += '<p class="sentence">'+esc(q.p.fa)+'</p><div class="divider"></div>';
+  if(state.stage < 2) h += state.typing ? answerInput() + typeControls() : '<button type="button" class="btn filled" data-action="showAns" data-primary>نمایش جواب</button>';
+  else h += verdictHtml() + stampHtml(esc(q.p.de), q.p.de, 'phrase') + resultButtons();
+  return card(h);
+}
+
+/* ---------- vocabulary card ---------- */
+function renderVocabCard(){
+  var q = state.q;
+  if(!q) return card('<p class="empty">برای این سطح هنوز واژه‌ای نیست.</p>');
+  var w = q.w, isNoun = /^(der|die|das) /.test(w.de);
+  var h = cardTop('<span class="de" dir="ltr">'+w.lv+'</span> · '+esc(VCAT[w.c]));
+  h += '<p class="sentence">'+esc(w.fa)+'</p><div class="divider"></div>';
+  if(state.stage < 2) h += state.typing ? answerInput() + typeControls() : '<button type="button" class="btn filled" data-action="showAns" data-primary>نمایش جواب</button>';
+  else {
+    h += verdictHtml() + stampHtml(artHtml(w.de, w.po), w.de, 'word');
+    if(w.pl) h += '<div class="plLine">جمع: <span class="de" dir="ltr" lang="de">'+esc(w.pl)+'</span>'+speakBtn(w.pl, true)+'</div>';
+    else if(w.po) h += '<div class="plLine">این اسم معمولاً به شکل جمع به کار می‌رود.</div>';
+    h += resultButtons();
+    if(isNoun && !w.po) h += '<div class="legend">رنگ حرف تعریف: <span class="de" dir="ltr"><span class="art-der">der</span> · <span class="art-die">die</span> · <span class="art-das">das</span></span></div>';
+  }
+  return card(h);
+}
+
+/* ---------- grammar ---------- */
+function lessonTable(tb){
+  var h = '<div class="tableScroll" data-label="جدول درس"><table class="lessonTable"><thead><tr>';
+  tb.h.forEach(function(c){ h += '<th>'+rich(c)+'</th>'; });
+  h += '</tr></thead><tbody>';
+  tb.r.forEach(function(r){ h += '<tr class="trow">'; r.forEach(function(c){ h += '<td>'+rich(c)+'</td>'; }); h += '</tr>'; });
+  return h + '</tbody></table></div>';
+}
+function lessonNav(t, inPractice){
+  var ts = topicsFor(t.lv), i = ts.indexOf(t), prev = ts[i-1], nxt = ts[i+1];
+  var right = inPractice ? '<button type="button" class="linkBtn" data-action="backLesson">بازگشت به درس</button>'
+    : (prev ? '<button type="button" class="linkBtn" data-action="prevLesson">→ درس قبلی</button>' : '<span></span>');
+  var left = nxt ? '<button type="button" class="linkBtn" data-action="nextLesson">درس بعدی ←</button>' : '<span></span>';
+  return '<div class="linkRow">'+right+left+'</div>';
+}
+function renderLesson(){
+  var t = currentTopic();
+  if(!t) return card('<p class="empty">برای این سطح هنوز درسی نیست.</p>');
+  var all = topicsFor(state.g.lv), idx = all.indexOf(t) + 1;
+  var h = '<div class="eyebrow"><span class="cardNo">درس '+faNum(idx)+' از '+faNum(all.length)+'</span><span class="eyebrowTag" dir="ltr" lang="de">'+esc(t.de)+'</span></div>';
+  h += '<h2 class="lessonTitle">'+rich(t.t)+'</h2>';
+  t.p.forEach(function(par){ h += '<p class="lessonP">'+rich(par)+'</p>'; });
+  [].concat(t.tb || []).forEach(function(tb){ h += lessonTable(tb); });
+  if(t.eg && t.eg.length){
+    h += '<div class="egBox"><div class="tableTitle">مثال‌ها</div>';
+    t.eg.forEach(function(e){
+      h += '<div class="egRow"><div class="egDeRow"><span class="de egDe" dir="ltr" lang="de">'+esc(e[0])+'</span>'+speakBtn(e[0], true)+'</div><div class="egFa">'+esc(e[1])+'</div></div>';
+    });
+    h += '</div>';
+  }
+  h += '<button type="button" class="btn filled" data-action="startPractice">شروع تمرین ('+faNum(t.ex.length)+' سؤال)</button>';
+  h += lessonNav(t, false);
+  return card(h);
+}
+function blankHtml(s){ return esc(s).replace(/___/g, '<span class="blank">＿＿＿</span>'); }
+function blankInputs(s, n){
+  var i = 0;
+  return esc(s).replace(/___/g, function(){
+    var k = i++;
+    return '<input class="blankInput"'+(k===0 ? ' data-primary' : '')+inputAttrs('جای خالی '+faNum(k+1), k < n-1 ? 'next' : 'done')+'>';
+  });
+}
+function fillBlanks(s, ans){
+  var i = 0, j = 0;
+  var text = s.replace(/___/g, function(){ return ans[i++] || ''; });
+  var html = esc(s).replace(/___/g, function(){ return '<b class="cur">'+esc(ans[j++] || '')+'</b>'; });
+  return {text:text, html:html};
+}
+function renderPractice(){
+  var q = state.q;
+  if(!q) return card('<p class="empty">تمرینی برای این بخش پیدا نشد.</p>');
+  var t = q.t, e = q.e, ans = [].concat(e[3]), typeMode = state.typing && state.stage < 2;
+  var h = cardTop('<span class="de" dir="ltr">'+t.lv+'</span> · '+rich(t.s));
+  h += '<p class="sentence de exQ" dir="ltr" lang="de">'+(typeMode ? blankInputs(e[0], ans.length) : blankHtml(e[0]))+'</p>';
+  if(e[1]) h += '<div class="exHint" dir="auto">('+esc(e[1])+')</div>';
+  h += '<div class="exFa">'+esc(e[2])+'</div><div class="divider"></div>';
+  if(state.stage < 2) h += typeMode ? typeControls() : '<button type="button" class="btn filled" data-action="showAns" data-primary>نمایش جواب</button>';
+  else {
+    var full = fillBlanks(e[0], ans);
+    h += verdictHtml() + stampHtml(esc(ans.join(' … ')), '', 'word');
+    h += '<div class="fullSent"><span class="de" dir="ltr" lang="de">'+full.html+'</span>'+speakBtn(full.text, true)+'</div>';
+    h += resultButtons();
+  }
+  if(state.g.topic!=='all') h += lessonNav(t, true);
+  return card(h);
+}
+
+/* ---------- focus, scrolling, announcements ---------- */
+var FOCUS_ATTRS = ['data-mode','data-key','data-level','data-cat','data-topic'];
+function sigOf(el){
+  if(!el || !el.getAttribute) return null;
+  var a = el.getAttribute('data-action');
+  if(!a) return null;
+  return '[data-action="'+a+'"]' + FOCUS_ATTRS.map(function(k){ var v = el.getAttribute(k); return v ? '['+k+'="'+v+'"]' : ''; }).join('');
+}
+function focusEl(el){ try{ el.focus({preventScroll:true}); }catch(e){ try{ el.focus(); }catch(x){} } }
+function refocus(sig){ if(!sig) return; var el = document.querySelector(sig); if(el && el!==document.activeElement) focusEl(el); }
+function markScrollables(){
+  Array.prototype.forEach.call(document.querySelectorAll('.tableScroll'), function(el){
+    if(el.scrollWidth > el.clientWidth + 1){
+      el.setAttribute('tabindex', '0'); el.setAttribute('role', 'region');
+      el.setAttribute('aria-label', el.getAttribute('data-label') || 'جدول');
+    } else {
+      el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label');
+    }
+  });
+}
+/* on a narrow screen, scroll the conjugation table so the asked form is visible */
+function revealCurrentCell(){
+  var cell = document.querySelector('#cardHost table.conj td.cur');
+  var box = cell && cell.closest ? cell.closest('.tableScroll') : null;
+  if(!box || box.scrollWidth <= box.clientWidth + 1) return;
+  var row = cell.parentNode, pron = row.querySelector('td.pron');
+  var origin = box.getBoundingClientRect().left - box.scrollLeft;
+  var pw = (pron ? pron.getBoundingClientRect().width : 0) + (parseFloat(getComputedStyle(box).paddingLeft) || 0);
+  var curRight = cell.getBoundingClientRect().right - origin;
+  if(curRight <= box.clientWidth){ box.scrollLeft = 0; return; }
+  /* scroll by whole columns, so no half-hidden column peeks out beside the pinned pronouns */
+  var cols = Array.prototype.filter.call(row.children, function(td){ return td!==pron && !/\bsp\b/.test(td.className); });
+  for(var i=0;i<cols.length;i++){
+    var s = Math.max(0, cols[i].getBoundingClientRect().left - origin - pw);
+    if(curRight <= s + box.clientWidth){
+      /* the last columns may need a little blank space after the table to line up */
+      var extra = s - (box.scrollWidth - box.clientWidth);
+      var sp = box.querySelector('thead .sp span');
+      if(extra > 0 && sp) sp.style.width = Math.ceil(extra) + 'px';
+      box.scrollLeft = s;
+      return;
+    }
+  }
+  box.scrollLeft = curRight - box.clientWidth;
+}
+var toastTimer = null;
+function toast(msg){
+  var el = typeof document !== 'undefined' ? byId('toast') : null;
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 4200);
+}
+function announce(msg){
+  var el = byId('sr');
+  if(!el) return;
+  el.textContent = '';
+  setTimeout(function(){ el.textContent = msg; }, 60);
+}
+
+var lastCardSig = null;
+function render(){
+  var host = byId('cardHost');
+  var focusSig = sigOf(document.activeElement);
+  var sig = state.tick+'|'+state.mode+'|'+(state.mode==='grammar' ? state.g.view : '');
+  var fresh = sig !== lastCardSig;
+  lastCardSig = sig;
+  var keep = fresh ? [] : Array.prototype.map.call(host.querySelectorAll('.ansInput, .blankInput'), function(x){ return x.value; });
+
+  renderModeTabs();
+  byId('subtitle').textContent = SUBTITLES[state.mode];
+  renderFilters();
+  var counts = scopeCounts();
+  renderStats(counts);
+  renderProgress(counts);
+  renderSettings();
+
+  var html;
+  if(state.mode==='verbs') html = renderVerbCard();
+  else if(state.mode==='phrases') html = renderPhraseCard();
+  else if(state.mode==='vocab') html = renderVocabCard();
+  else html = state.g.view==='lesson' ? renderLesson() : renderPractice();
+  host.innerHTML = html;
+  var c = host.firstElementChild;
+  if(c && !fresh) c.classList.add('still');
+  if(keep.length){
+    var ins = host.querySelectorAll('.ansInput, .blankInput');
+    keep.forEach(function(v, i){ if(ins[i]) ins[i].value = v; });
+  }
+  byId('skipBtn').style.display = (state.mode==='grammar' && state.g.view==='lesson') || !state.q ? 'none' : 'block';
+  markScrollables();
+  revealCurrentCell();
+
+  var plan = state.focusNext;
+  state.focusNext = null;
+  if(plan==='primary'){ var p = host.querySelector('[data-primary]'); if(p) focusEl(p); }
+  else if(plan!=='top') refocus(focusSig);
+  else if(document.activeElement && host.contains(document.activeElement)) document.activeElement.blur();
+  if(plan && fresh && host.getBoundingClientRect().top < 0) host.scrollIntoView({block:'start'});
+}
+
+/* ============================================================
+   PERSISTENCE: Google Apps Script when deployed there (with a copy
+   kept on this device), otherwise this browser's local storage.
+   ============================================================ */
+var LS_KEY = 'sprachkiste-progress';
+var LS_BAK = 'sprachkiste-backup';
+var saveTimer = null, saving = false, savePending = false, warned = {};
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } }
+function warnOnce(key, msg){ if(warned[key]) return; warned[key] = true; toast(msg); }
+function hasGAS(){ return typeof google !== 'undefined' && google.script && google.script.run; }
+function serialize(){
+  return JSON.stringify({ver:2, t:Date.now(), mode:state.mode,
+    o:{ty:state.typing ? 1 : 0, as:state.autoSpeak ? 1 : 0},
+    v:{l:state.v.l, s:state.v.s, c:Array.from(state.v.cats)},
+    p:{l:state.p.l, s:state.p.s, lv:state.p.lv},
+    w:{l:state.w.l, s:state.w.s, lv:state.w.lv, c:Array.from(state.w.cats)},
+    g:{l:state.g.l, s:state.g.s, lv:state.g.lv, t:state.g.topic}
+  });
+}
+function saveNow(){
+  clearTimeout(saveTimer); saveTimer = null;
+  if(!state.loaded) return;
+  var payload = serialize();
+  if(!hasGAS()){
+    if(!lsSet(LS_KEY, payload)) warnOnce('ls', 'این مرورگر اجازه ذخیره نمی‌دهد؛ پیشرفت بعد از بستن صفحه از بین می‌رود.');
+    return;
+  }
+  lsSet(LS_BAK, payload);
+  if(!state.serverOK) return;
+  if(saving){ savePending = true; return; }
+  saving = true;
+  var done = function(ok){
+    saving = false;
+    if(ok===false) warnOnce('gas', 'ذخیره در حساب گوگل انجام نشد؛ پیشرفت روی همین دستگاه نگه داشته می‌شود.');
+    if(savePending){ savePending = false; saveNow(); }
+  };
+  try{ google.script.run.withSuccessHandler(done).withFailureHandler(function(){ done(false); }).saveProgress(payload); }
+  catch(e){ done(false); }
+}
+function persist(){
+  if(!state.loaded) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 400);
+}
+function flush(){ if(saveTimer) saveNow(); }
+function stampOf(json){
+  if(!json) return -1;
+  try{ var d = JSON.parse(json); return d && typeof d==='object' ? (typeof d.t==='number' ? d.t : 0) : -1; }catch(e){ return -1; }
+}
+function cleanLog(x){
+  var out = {};
+  if(!x || typeof x!=='object' || Array.isArray(x)) return out;
+  Object.keys(x).forEach(function(k){
+    var it = x[k];
+    if(!it || typeof it!=='object') return;
+    var b = +it.b, s = +it.s, c = +it.c;
+    if(!(b >= 0 && b <= 5) || !/^\d{4}-\d{2}-\d{2}$/.test(it.d)) return;
+    s = s >= 0 ? Math.round(s) : 0;
+    c = c >= 0 ? Math.min(Math.round(c), s) : 0;
+    out[k] = {b:Math.round(b), d:it.d, s:s, c:c};
+  });
+  return out;
+}
+function applyLoaded(json){
+  var d = {};
+  try{ d = JSON.parse(json || '{}') || {}; }catch(e){ d = {}; }
+  function obj(x){ return x && typeof x==='object' && !Array.isArray(x) ? x : null; }
+  function stats(x){
+    x = obj(x);
+    var n = x ? +x.n : 0, c = x ? +x.c : 0;
+    n = n >= 0 ? Math.round(n) : 0;
+    return {n:n, c: c >= 0 ? Math.min(Math.round(c), n) : 0};
+  }
+  function lvl(mode, x){ var ls = levelsFor(mode); return ls.indexOf(x)!==-1 ? x : (ls[0] || 'A1'); }
+  if(!obj(d)) d = {};
+  if(obj(d.v)){
+    state.v.l = cleanLog(d.v.l); state.v.s = stats(d.v.s);
+    if(Array.isArray(d.v.c)){ var vc = d.v.c.filter(function(c){ return TENSE_META[c]; }); if(vc.length) state.v.cats = new Set(vc); }
+  }
+  if(obj(d.p)){ state.p.l = cleanLog(d.p.l); state.p.s = stats(d.p.s); }
+  state.p.lv = lvl('phrases', obj(d.p) ? d.p.lv : null);
+  if(obj(d.w)){
+    state.w.l = cleanLog(d.w.l); state.w.s = stats(d.w.s);
+    if(Array.isArray(d.w.c)){ var wc = d.w.c.filter(function(c){ return VCAT[c]; }); if(wc.length) state.w.cats = new Set(wc); }
+  }
+  state.w.lv = lvl('vocab', obj(d.w) ? d.w.lv : null);
+  if(obj(d.g)){ state.g.l = cleanLog(d.g.l); state.g.s = stats(d.g.s); state.g.topic = typeof d.g.t==='string' ? d.g.t : null; }
+  state.g.lv = lvl('grammar', obj(d.g) ? d.g.lv : null);
+  ensureTopic();
+  state.g.view = state.g.topic==='all' ? 'practice' : 'lesson';
+  if(obj(d.o)){ state.typing = d.o.ty===1; state.autoSpeak = d.o.as===1 && HAS_TTS; }
+  if(MODES.indexOf(d.mode)!==-1) state.mode = d.mode;
+}
+function init(){
+  function go(json, push){
+    applyLoaded(json);
+    state.loaded = true;
+    state.cardNo = 1; state.stage = 0; state.tick += 1;
+    state.q = pickQuestion();
+    render();
+    if(push) saveNow();
+  }
+  if(hasGAS()){
+    var bak = lsGet(LS_BAK);
+    google.script.run
+      .withSuccessHandler(function(json){
+        var ts = stampOf(json), tb = stampOf(bak);
+        if(tb > ts) go(bak, true);            /* this device has newer progress than the account */
+        else go(ts >= 0 ? json : '{}', false);
+      })
+      .withFailureHandler(function(err){
+        var corrupt = /missing chunk/.test(String(err && err.message || err));
+        if(!corrupt) state.serverOK = false;  /* never overwrite account data we could not read */
+        go(bak || '{}', corrupt && !!bak);
+        if(!corrupt) toast('ارتباط با حساب گوگل برقرار نشد؛ پیشرفت فعلاً فقط روی همین دستگاه ذخیره می‌شود.');
+      })
+      .loadProgress();
+  } else {
+    go(lsGet(LS_KEY) || '{}', false);
+  }
+}
+
+/* ---------- events ---------- */
+function doAction(a, el){
+  if(a==='setMode') setMode(el.getAttribute('data-mode'));
+  else if(a==='toggleCat') toggleTense(el.getAttribute('data-key'));
+  else if(a==='setLevel') setLevel(el.getAttribute('data-level'));
+  else if(a==='toggleSubject') toggleVocabCat(el.getAttribute('data-cat'));
+  else if(a==='toggleSubjPanel') togglePanel('w');
+  else if(a==='toggleTopicPanel') togglePanel('g');
+  else if(a==='allSubjects') allSubjects();
+  else if(a==='setTopic') setTopic(el.getAttribute('data-topic'));
+  else if(a==='showInf') showInf();
+  else if(a==='showAns') reveal();
+  else if(a==='check') check();
+  else if(a==='giveUp') giveUp();
+  else if(a==='ins') insertChar(el.getAttribute('data-ch'));
+  else if(a==='gotIt') report(true);
+  else if(a==='missedIt') report(false);
+  else if(a==='speak') speak(el.getAttribute('data-text'));
+  else if(a==='startPractice') startPractice();
+  else if(a==='backLesson') backToLesson();
+  else if(a==='nextLesson') stepLesson(1);
+  else if(a==='prevLesson') stepLesson(-1);
+  else if(a==='skip') skip();
+  else if(a==='toggleTyping') setTyping(el.checked);
+  else if(a==='toggleAutoSpeak') setAutoSpeak(el.checked);
+  else if(a==='askReset') askReset();
+  else if(a==='cancelReset') cancelReset();
+  else if(a==='confirmReset') confirmReset();
+}
+function onKey(e){
+  if(e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  var t = e.target, tag = t && t.tagName ? t.tagName : '';
+  var isAns = t && t.classList && (t.classList.contains('ansInput') || t.classList.contains('blankInput'));
+  if(isAns){
+    if(e.key==='Enter' && !e.isComposing){
+      e.preventDefault();
+      if(t.classList.contains('blankInput')){
+        var all = Array.prototype.slice.call(byId('cardHost').querySelectorAll('.blankInput')), i = all.indexOf(t);
+        if(i > -1 && i < all.length-1){ focusEl(all[i+1]); return; }
+      }
+      check();
+    }
+    return;
+  }
+  if(tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT' || (t && t.isContentEditable)) return;
+  if(!state.q || (state.mode==='grammar' && state.g.view==='lesson')) return;
+  var code = e.code || '';
+  if(code==='Space' || code==='Enter' || code==='NumpadEnter'){
+    /* only when nothing in particular has focus: buttons handle these keys themselves,
+       and Space on a focused table should scroll it, not grade the card */
+    if(t && t!==document.body && t!==document.documentElement) return;
+    var p = byId('cardHost').querySelector('[data-primary]');
+    if(p){ e.preventDefault(); if(p.tagName==='INPUT') focusEl(p); else p.click(); }
+    return;
+  }
+  if(state.stage===2 && !state.typed){
+    if(code==='Digit1' || code==='Numpad1'){ e.preventDefault(); report(true); return; }
+    if(code==='Digit2' || code==='Numpad2'){ e.preventDefault(); report(false); return; }
+  }
+  if(code==='KeyS'){ e.preventDefault(); skip(); return; }
+  if(code==='KeyP'){ var sb = byId('cardHost').querySelector('[data-action="speak"]'); if(sb){ e.preventDefault(); sb.click(); } }
+}
+if(typeof document !== 'undefined' && document.addEventListener){
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+    if(!t || t.disabled) return;
+    doAction(t.getAttribute('data-action'), t);
+  });
+  document.addEventListener('keydown', onKey);
+  document.addEventListener('focusin', function(e){
+    var t = e.target;
+    if(t && t.classList && (t.classList.contains('ansInput') || t.classList.contains('blankInput'))) lastInput = t;
+  });
+  /* keep the text field focused (and the phone keyboard open) when tapping ä ö ü ß */
+  var keepFocus = function(e){ if(e.target && e.target.closest && e.target.closest('.ukey')) e.preventDefault(); };
+  document.addEventListener('pointerdown', keepFocus);
+  document.addEventListener('mousedown', keepFocus);
+  window.addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') flush(); });
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){ clearTimeout(resizeTimer); resizeTimer = setTimeout(markScrollables, 200); });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+}
+
+</script>
+</body>
+</html>
